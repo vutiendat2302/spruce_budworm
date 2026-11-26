@@ -1,0 +1,4 @@
+scenario,end_year,peak_B_per_S,max_S,final_E,outcome
+"Low stress regime: M = 0.2003, S0 = 5000",60.0000,334.1215,19280.2950,0.7249,Stable coexistence
+"Young forest: M = 0.7101, S0 = 5000",27.4946,406.8602,18334.4855,0.0100,Forest collapse
+"Regenerating forest: M = 0.7101, S0 = 1500",41.7587,406.8602,18334.4102,0.0100,Forest collapse

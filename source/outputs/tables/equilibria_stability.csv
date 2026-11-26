@@ -1,0 +1,5 @@
+mu_star,residual_abs_f,f_prime,stability
+0.0000,0.0000,0.5000,Unstable
+0.6834,0.0000,-0.2034,Stable
+2.0000,4.4409e-16,0.1400,Unstable
+7.3166,2.4425e-15,-0.2366,Stable

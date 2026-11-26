@@ -1,0 +1,10 @@
+symbol,description,unit,level_II,level_III
+r_B,Tốc độ tăng tự nhiên của sâu,year^-1,1.6000,1.5200
+K_prime,Sức chứa sâu trên mỗi cành chuẩn,larvae/branch,100.0000–300.0000,335.0000
+alpha_prime,Mật độ cho mức săn mồi bằng một nửa tối đa,larvae/branch,1.0000–2.0000,1.1100
+beta,Số sâu chim ăn tối đa mỗi năm,larvae/acre/year,20000.0000–36000.0000,43200.0000
+r_S,Tốc độ tăng diện tích cành,year^-1,0.1500,0.0950
+K_S,Diện tích cành tối đa của rừng,branches/acre,24000.0000,25440.0000
+r_E,Tốc độ phục hồi năng lượng của tán lá,year^-1,1.0000,0.9200
+K_E,Mức dự trữ năng lượng tối đa,dimensionless,1.0000,1.0000
+P,Hệ số mất năng lượng do sâu ăn lá,larva^-1,1.5000e-03,1.9500e-03

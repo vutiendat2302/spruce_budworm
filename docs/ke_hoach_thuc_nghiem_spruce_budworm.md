@@ -1,13 +1,12 @@
 # Kế hoạch Kiểm thử & Thực nghiệm — Mô hình Sâu róm Vân sam và Rừng Linh sam
 
-> **Cơ sở khoa học:** Hệ động lực học nhanh–chậm Ludwig–Jones–Holling (1978) cho sâu róm ăn lá vân sam (*Choristoneura fumiferana*) và rừng linh sam balsam (*Abies balsamea*).  
-> **Đồng bộ báo cáo:** Thiết kế bám sát trực tiếp **7 mục của Mục 2.3 (`2.3.1`–`2.3.7`)** và thống nhất toàn bộ ký hiệu, đơn vị với **Chương 1**, **Mục 2.1** và **Mục 2.2** trong báo cáo.  
+> **Cơ sở khoa học:** Hệ động lực học Ludwig–Jones–Holling (1978) cho sâu róm ăn lá vân sam (*Choristoneura fumiferana*) và rừng linh sam balsam (*Abies balsamea*).\
 > **Mã nguồn thực nghiệm:** [`source/spruce_budworm_simulation.ipynb`](source/spruce_budworm_simulation.ipynb)  
 > **Dữ liệu thực địa:** 5 file Excel Dryad ([Royama et al., 2017](https://doi.org/10.5061/dryad.t175g)) tại `source/data/raw/`.
 
 ---
 
-## 1. Tra cứu nhanh toàn bộ thực nghiệm trong 30 giây
+## 1. Danh sách các thực nghiệm
 
 | Phần | Khớp mục báo cáo | Câu hỏi kiểm tra chính | Đầu ra CSV & Biểu đồ (`source/outputs/` & `data/processed/`) |
 | :--- | :---: | :--- | :--- |
@@ -21,34 +20,11 @@
 
 ---
 
-## 2. Cấu trúc thư mục thực tế của phần thực nghiệm
+## 2. Chi tiết các hạng mục kiểm thử & thực nghiệm
 
-```text
-source/
-├── spruce_budworm_simulation.ipynb      # Notebook chính: Cells 0–7 (Hình Mục 2.1) + Phần 2–9 (Kiểm thử & 2.3.1–2.3.7)
-├── requirements.txt                     # Danh sách thư viện Python
-├── data/
-│   ├── raw/                             # 5 file Excel gốc từ Dryad (giữ nguyên, không sửa)
-│   │   ├── NumericalData_Fig2.xlsx      #   Plot 1 (1981–1989): mật độ sâu non & trứng (larvae/m² branch)
-│   │   ├── NumericalData_Fig3.xlsx      #   Plot 2 (1986–1991) & Plot 3 (1988–1993): mật độ sâu non & trứng
-│   │   ├── NumericalData_Fig11.xlsx     #   Plot 1 (1981–1988): tỷ lệ sống sót cuối mùa (%)
-│   │   ├── NumericalData_Fig12.xlsx     #   Plot 2 & 3 (1986–1993): tỷ lệ sống sót cuối mùa (%)
-│   │   └── NumericalData_Fig15.xlsx     #   Plots 1–3 (1985–1992): sống sót sau ký sinh & bệnh dịch (%)
-│   └── processed/                       # Dữ liệu sạch do notebook tự sinh
-│       ├── dryad_annual_density.csv
-│       └── dryad_mortality_summary.csv
-└── outputs/
-    ├── tables/                          # 8 bảng CSV tổng hợp số liệu kiểm thử & mô phỏng
-    └── figures/                         # 7 biểu đồ PNG độ phân giải 200 DPI
-```
+### Phần A — Kiểm chứng số mô hình 1 biến
 
----
-
-## 3. Chi tiết các hạng mục kiểm thử & thực nghiệm
-
-### Phần A — Kiểm chứng số mô hình 1 biến (Nền tảng từ Mục 2.1)
-
-Phương trình không thứ nguyên khi giữ trạng thái rừng cố định:
+Phương trình khi giữ trạng thái rừng cố định:
 
 $$\frac{d\mu}{d\tau} = f(\mu; R, Q) = R\mu\left(1 - \frac{\mu}{Q}\right) - \frac{\mu^2}{1 + \mu^2}, \qquad \mu = \frac{B}{\alpha}.$$
 
@@ -64,10 +40,10 @@ $$\frac{d\mu}{d\tau} = f(\mu; R, Q) = R\mu\left(1 - \frac{\mu}{Q}\right) - \frac
 
 ---
 
-### Phần B1 — Liên kết hệ nhanh–chậm $(B, S, E)$ & Bảng tham số Level II – Level III (Khớp `2.3.1` & `2.3.2`)
+### Phần B1 — Liên kết hệ nhanh–chậm $(B, S, E)$ & Bảng tham số Level II – Level III
 
-#### 1. Hai phiên bản hệ 3 biến thống nhất với báo cáo
-- **Hệ cơ bản có biến điều khiển (Ludwig 1978, công thức 3, 10, 11 — khớp Mục 2.2 & Slide):**
+#### 1. Hai phiên bản hệ 3 biến
+- **Hệ cơ bản có biến điều khiển:**
 
 $$\begin{aligned}
 \frac{dB}{dt} &= r_B B\left(1 - \frac{B}{K'S}\right) - \beta\frac{B^2}{(\alpha'S)^2 + B^2} - h(t)B, \\
@@ -77,10 +53,10 @@ $$\begin{aligned}
 
 trong đó $h(t)$ ($\text{year}^{-1}$) là tỷ lệ diệt sâu do phun thuốc, $u_S$ ($\text{year}^{-1}$) là tỷ lệ tỉa thưa diện tích cành. Hệ cơ bản dùng để phân tích ngưỡng sống còn $M = \dfrac{P K'}{r_E K_E} \lessgtr 0.25$ cho một thế hệ rừng; khi $E$ giảm chạm $0.01$ (cây chết), bộ giải dừng bằng sự kiện (event) và ghi nhận **rừng sụp đổ**.
 
-- **Hệ mở rộng nối trực tiếp từ Mục 2.1 (`\eqref{eq:KB_alpha_SE}` & `\eqref{eq:QR_as_functions_of_SE}`):**
-  Đặt $f(E) = \dfrac{E^2}{T_E^2 + E^2}$, với $K_B(S,E) = K'S f(E)$, $\alpha(S,E) = \alpha'S f(E)$ và tiêu hao năng lượng $P'\frac{B}{S}f(E)$. Khi đó $Q = K'/\alpha'$ không đổi, còn $R(S, E) = \frac{\alpha' r_B}{\beta} S f(E)$ thay đổi theo cả $S$ và $E$, cho phép mô phỏng liên tục quá trình **sâu tự sụp đổ do cạn tán lá $\to$ rừng tái sinh $\to$ lặp lại chu kỳ**. *(Ghi chú: công thức (20) bản gốc Ludwig giữ $\alpha = \alpha'S$; kiểm tra số cho thấy cả hai biến thể đều cho chu kỳ ~48 năm gần như trùng khớp.)*
+- **Hệ mở rộng:**
+  Đặt $f(E) = \dfrac{E^2}{T_E^2 + E^2}$, với $K_B(S,E) = K'S f(E)$, $\alpha(S,E) = \alpha'S f(E)$ và tiêu hao năng lượng $P'\frac{B}{S}f(E)$. Khi đó $Q = K'/\alpha'$ không đổi, còn $R(S, E) = \frac{\alpha' r_B}{\beta} S f(E)$ thay đổi theo cả $S$ và $E$, cho phép mô phỏng liên tục quá trình **sâu tự sụp đổ do cạn tán lá $\to$ rừng tái sinh $\to$ lặp lại chu kỳ**.
 
-#### 2. Bảng tham số Level II và Level III (Ludwig et al., 1978, Bảng 1 & tr. 327)
+#### 2. Bảng tham số Level II và Level III
 
 | Ký hiệu | Ý nghĩa | Đơn vị | Level II (Ước lượng) | Level III (Dùng mô phỏng) |
 | :---: | :--- | :---: | :---: | :---: |
@@ -102,19 +78,7 @@ trong đó $h(t)$ ($\text{year}^{-1}$) là tỷ lệ diệt sâu do phun thuốc
 
 ---
 
-### Phần B2 — Lựa chọn phương pháp giải số & Kiểm chứng bộ giải (Khớp `2.3.3`)
-
-- **Câu hỏi:** Vì sao cần chọn phương pháp giải ẩn `Radau` thay cho `RK45` khi giải hệ nhanh–chậm $(B, S, E)$, và sai số số học có đủ nhỏ không?
-- **Cách làm:** Giải cùng một quỹ đạo hệ 3 biến mở rộng ($t \in [0, 60]\text{ year}$) bằng 3 cấu hình:
-  1. `RK45` (Runge–Kutta tường minh bậc 4–5, `rtol=1e-7, atol=1e-9`),
-  2. `Radau` chuẩn (Runge–Kutta ẩn bậc 5 cho hệ cứng, `rtol=1e-7, atol=1e-9`),
-  3. `Radau` chặt (`rtol=1e-9, atol=1e-11`, làm mốc chuẩn tham chiếu).
-- **Tiêu chí PASS:** Cả `RK45` và `Radau` chuẩn khớp mốc tham chiếu `Radau` chặt với sai khác tương đối nhỏ ($< 10^{-3}$), và bảng so sánh ghi rõ số lần gọi hàm (`nfev`) cùng thời gian chạy.
-- **Đầu ra:** `outputs/tables/solver_comparison_233.csv`.
-
----
-
-### Phần B3 — Mô phỏng diễn biến $B(t), S(t), E(t)$ theo thời gian (Khớp `2.3.4`)
+### Phần B2 — Mô phỏng diễn biến $B(t), S(t), E(t)$ theo thời gian
 
 - **Câu hỏi:** Với cùng phương trình cơ bản, trạng thái rừng tiến hóa thế nào giữa hai miền $M < 0.25$ và $M > 0.25$, và mốc rừng mới tái sinh có khớp chu kỳ ~40 năm của Ludwig (1978, Hình 5) không?
 - **Cách làm:** Chạy 3 quỹ đạo:
@@ -125,9 +89,9 @@ trong đó $h(t)$ ($\text{year}^{-1}$) là tỷ lệ diệt sâu do phun thuốc
 
 ---
 
-### Phần B4 — Quỹ đạo pha $(S, E)$, Chu kỳ bùng phát & Chuyển trạng thái $R(S, E)$ (Khớp `2.3.5`)
+### Phần B3 — Quỹ đạo pha $(S, E)$, Chu kỳ bùng phát & Chuyển trạng thái $R(S, E)$
 
-- **Câu hỏi:** Hệ mở rộng khớp Mục 2.1 có tự tạo ra chu kỳ bùng phát – sụp đổ – tái sinh nhiều thập kỷ và tham số $R(S, E)$ có thực sự đi qua cả hai ngưỡng rẽ nhánh $R_{\text{up}}, R_{\text{down}}$ không?
+- **Câu hỏi:** Hệ mở rộng (2.1) có tự tạo ra chu kỳ bùng phát – sụp đổ – tái sinh nhiều thập kỷ và tham số $R(S, E)$ có thực sự đi qua cả hai ngưỡng rẽ nhánh $R_{\text{up}}, R_{\text{down}}$ không?
 - **Cách làm:** Mô phỏng 130 năm trên hệ mở rộng ($T_E = 0.10, P' = 0.010$), đo chu kỳ giữa các đỉnh, tính chuỗi $R(S, E) = \frac{\alpha' r_B}{\beta} S \frac{E^2}{T_E^2 + E^2}$ và vẽ mặt phẳng pha $(S, E)$ kèm 4 pha chuyển trạng thái.
 - **Tiêu chí PASS:**
   - Tái hiện $\ge 2$ chu kỳ hoàn chỉnh (3 đỉnh tại năm `25.4`, `73.4`, `121.3` $\implies$ chu kỳ `48.0 year`), $S > 0$ và $E > 0$ toàn miền.
@@ -136,7 +100,7 @@ trong đó $h(t)$ ($\text{year}^{-1}$) là tỷ lệ diệt sâu do phun thuốc
 
 ---
 
-### Phần B5 — Kịch bản can thiệp & So sánh hiệu quả – hạn chế (Khớp `2.3.6` & `2.3.7`)
+### Phần B4 — Kịch bản can thiệp & So sánh hiệu quả – hạn chế
 
 - **Ngưỡng tỉa thưa giải tích:** Để giữ cân bằng diện tích cành $S^* = K_S(1 - u_S/r_S) < S_{\text{up}} \approx 12\,845\text{ branches/acre}$, tốc độ tỉa thưa tối thiểu là:
 
@@ -151,7 +115,7 @@ $$u_{S,\text{crit}} = r_S\left(1 - \frac{S_{\text{up}}}{K_S}\right) = 0.095\left
 
 ---
 
-### Phần C–D — Làm sạch & Đối chiếu 5 file dữ liệu thực địa Dryad (Bổ trợ `2.3.7`)
+### Phần C–D — Làm sạch & Đối chiếu 5 file dữ liệu thực địa Dryad
 
 - **Làm sạch dữ liệu (`source/data/raw/` $\to$ `source/data/processed/`):**
   - Trích xuất mật độ đỉnh sâu non sau ngủ đông (`larvae/m² branch`) từng năm tách biệt hoàn toàn với trứng từ `NumericalData_Fig2.xlsx` (Plot 1: 1981–1989) và `NumericalData_Fig3.xlsx` (Plot 2: 1986–1991; Plot 3: 1988–1993).

@@ -1,0 +1,4 @@
+solver,nfev,runtime_ms,max_err_B_per_S,max_err_E
+RK45 explicit standard,1820,46.4599,1.5304e-04,4.8115e-07
+Radau implicit standard,5155,335.2271,8.4258e-07,1.6964e-08
+Radau implicit tight,15464,1015.8333,0.0000,0.0000

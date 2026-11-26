@@ -1,4 +1,0 @@
-truong_hop,nam_ket_thuc,dinh_B_per_S,S_max,E_cuoi,trang_thai
-"M = 0.20 < 0.25 (Rừng sống sót, S0 = 5 000)",60.0,334.1,19280.0,0.725,Rừng sống sót ổn định
-"M = 0.71 > 0.25 (Level III, rừng trẻ S0 = 5 000)",27.49,406.9,18334.0,0.01,Rừng sụp đổ (E chạm 0.01)
-M = 0.71 > 0.25 (Rừng mới tái sinh S0 = 1 500),41.76,406.9,18334.0,0.01,Rừng sụp đổ (E chạm 0.01)
