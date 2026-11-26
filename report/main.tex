@@ -1,0 +1,220 @@
+\documentclass{article} % tạo một bài báo cáo
+\usepackage[utf8]{inputenc} % bộ mã tiếng việt
+\usepackage[T5]{fontenc} % để sử dụng tiếng việt
+\usepackage[fontsize=13pt]{scrextend} %set font size =13pt
+\usepackage{indentfirst}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[vietnamese]{babel}
+\usepackage[paperheight = 29.7cm, paperwidth = 21cm, right = 2cm, left = 2.5cm, bottom = 2.5cm]{geometry} % chuẩn A4, căn lề trái, căn lề phải, trên dưới
+\usepackage{mathptmx} % Time new roman
+\usepackage{graphicx} %Thư viện chèn ảnh
+\usepackage{float} % chèn hình ảnh
+\usepackage{tikz} % Tạo khung bìa
+\usetikzlibrary{calc} %Thư viện t
+\raggedbottom %không cố dãn đều trang để lập đầy khoảng chống
+\addto\captionsvietnamese{%
+    \renewcommand{\contentsname}{Mục lục}%
+    \renewcommand{\listfigurename}{Danh mục hình ảnh}%
+    \renewcommand{\listtablename}{Danh mục bảng biểu}%
+}
+\usepackage{fancyhdr}  % Gói này giúp tùy chỉnh tiêu đề trang
+\usepackage{enumitem} % Gói này để sử dụng item gạch ngang đầu dòng
+\setlist[itemize,1]{label=--}
+\setlist[itemize,2]{label=+}
+\usepackage{tocloft} % Gói này sửa độ dãn cách giữa các mục lục
+\usepackage{amssymb} %Cần thiết để chạy lệnh tập hợp số thực $\mathbb{R}$
+\usepackage{amsfonts} % tương tự cái trên
+\usepackage{amsmath}  % để sử dụng môi trường như equation
+\usepackage{csquotes}
+\setquotestyle{english}
+
+\setlength{\cftbeforesecskip}{10pt}  % Điều chỉnh khoảng cách giữa các section trong mục lục
+\setlength{\cftbeforesubsecskip}{4pt}  % Điều chỉnh khoảng cách giữa các subsection
+\setlength{\cftbeforesubsubsecskip}{2pt} % Điều chỉnh khoảng cách giữa các subsubsection
+\setlength{\headheight}{16pt}
+\setlength{\cftbeforefigskip}{10pt}  % hoặc 20pt, tùy ý
+\setlength{\cftbeforetabskip}{10pt}
+
+
+
+\setlength{\parindent}{1.27cm}
+\linespread{1.5}
+
+\pagestyle{fancy}  % Sử dụng kiểu header tùy chỉnh
+\tocloftpagestyle{fancy} % Đồng bộ header và số trang cho Mục lục, Danh mục hình ảnh, bảng biểu
+
+\fancyhf{}  % Xóa các trường hợp mặc định
+% Đặt số trang ở bên phải
+\fancyhead[L]{\textit{Phân tích định tính hệ thống bùng phát dịch côn trùng}}  % Đặt nội dung vào header bên trái
+\fancyhead[C]{}  % Header ở giữa (nếu muốn để trống, dùng \fancyhead[C]{})
+\fancyhead[R]{}  % Bỏ Nhóm 2
+\fancyfoot[R]{\thepage}  % Đặt số trang ở phía dưới bên phải
+
+%\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, hidelinks]{hyperref} % thêm màu cho các liên kết
+
+\usepackage{needspace} % gói này dùng để chỉnh sửa vị trí tiêu đề
+
+\usepackage{url} % Gói này dùng để hiển thị các liên kết
+
+
+\usepackage{caption}
+\captionsetup{
+    justification=centering,
+    font=it,
+}
+\captionsetup[table]{position=bottom}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,      % Sẽ đổi màu chữ thay vì tạo khung chữ nhật xung quanh liên kết
+    linkcolor=black,      % Màu của các liên kết nội bộ (mục lục, phương trình...)
+    citecolor=blue,       % Màu của các số trích dẫn [1], [2] (để màu xanh cho người đọc biết là click được)
+    urlcolor=blue         % Màu của các đường link trang web (URL)
+}
+
+% Tài liệu tham khảo
+%\usepackage[backend=biber, style=ieee, language=english]{biblatex}
+\usepackage[backend=biber, style=ieee, language=english, autolang=none]{biblatex}
+\appto\bibsetup{\raggedright}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{reference.bib}
+
+% Đánh số hình ảnh và bảng biểu theo Chương (1.1, 1.2, 2.1, ...)
+\makeatletter
+\@addtoreset{figure}{section}
+\@addtoreset{table}{section}
+\makeatother
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+
+% Định dạng tiền tố "Hình " và "Bảng " trong Danh mục hình ảnh / bảng biểu
+\renewcommand{\cftfigpresnum}{Hình\ }
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cftfignumwidth}{4.8em}
+\renewcommand{\cfttabpresnum}{Bảng\ }
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cfttabnumwidth}{4.8em}
+
+% 1. Định dạng lại cấp Section thành "Chương 1., Chương 2.,..."
+\renewcommand{\thesection}{Chương \arabic{section}.}
+
+% 2. Định dạng lại cấp Subsection thành "1.1., 1.2., 2.1.,..."
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+
+% 3. Định dạng lại cấp Subsubsection thành "2.1.1., 2.1.2.,..."
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}
+
+% 4. Khoảng trống hiển thị số mục trong mục lục
+\setlength{\cftsecnumwidth}{5.5em} 
+\setlength{\cftsubsecnumwidth}{2.2em}
+\setlength{\cftsubsubsecnumwidth}{3.0em}
+
+\begin{document}
+\begin{titlepage}
+\newgeometry{top=2.6cm, bottom=2.6cm, left=2.8cm, right=2.8cm}
+% Vẽ khung 
+\begin{tikzpicture}[overlay, remember picture]
+\draw[line width=2.5pt]
+    ($ (current page.north west) + (2.0cm, -2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.0cm, 2.0cm) $);
+\draw[line width=0.8pt]
+    ($ (current page.north west) + (2.15cm, -2.15cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.15cm, 2.15cm) $);  
+\end{tikzpicture}
+
+\begin{center}
+    TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN \\[0.3cm]
+    \textbf{\fontsize{15pt}{18pt}\selectfont KHOA TOÁN - CƠ - TIN HỌC}
+
+    \vspace{0.6cm}
+    \includegraphics[width=0.32\linewidth]{pictures/logo_hus.png}
+
+    \vspace{0.8cm}
+    \textbf{\fontsize{20pt}{24pt}\selectfont BÁO CÁO}
+
+    \vspace{0.8cm}
+    {\fontsize{17pt}{23pt}\selectfont\bfseries 
+    PHÂN TÍCH ĐỊNH TÍNH\\
+    HỆ THỐNG BÙNG PHÁT DỊCH CÔN TRÙNG,\\
+    SỬ DỤNG HỆ THỐNG SÂU RÓM ĂN LÁ VÂN SAM\\
+    VÀ RỪNG LINH SAM BALSAM\par}
+\end{center}
+
+\vspace{0.8cm}
+\begin{center}
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.4}
+    \centering
+   \begin{tabular}{|l|c|}
+     \hline 
+    \textbf{Sinh viên thực hiện} & \textbf{Mã sinh viên} \\
+    \hline
+    \fontsize{13pt}{16pt}\selectfont Vũ Tiến Đạt & 23000111 \\
+    \fontsize{13pt}{16pt}\selectfont Lê Thành Công & 23000100 \\
+    \fontsize{13pt}{16pt}\selectfont Phạm Thu Huyền & 23000126 \\
+    \hline
+\end{tabular}
+\end{table}
+
+\vfill
+{\fontsize{13pt}{16pt}\selectfont Hà Nội, 19/11/2026}
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+
+% Mục lục (ẩn số trang)
+\begingroup
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\endgroup
+
+% Đánh số trang La Mã in hoa (I, II, III, ...) cho các trang danh mục
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+% Danh mục hình ảnh
+\phantomsection
+\addcontentsline{toc}{section}{Danh mục hình ảnh}
+\listoffigures
+\clearpage
+
+% Danh mục bảng biểu
+\phantomsection
+\addcontentsline{toc}{section}{Danh mục bảng biểu}
+\listoftables
+\clearpage
+
+% Danh mục ký hiệu, chữ viết tắt và thuật ngữ
+\input{symbols}
+\clearpage
+
+\pagenumbering{arabic} % Bắt đầu lại số trang dạng 1, 2, 3,...
+\setcounter{page}{1}   % Bắt đầu lại từ trang 1
+
+% Chương 1: Tổng quan và cơ sở mô hình (Vũ Tiến Đạt)
+\input{chapters/chap1_tong_quan}
+
+\clearpage
+% Chương 2: Xây dựng mô hình và phân tích động lực học
+\section{Xây dựng mô hình và phân tích động lực học}
+\input{chapters/chap2_1_quan_the_sau}
+\input{chapters/chap2_2_he_rung}
+\input{chapters/chap2_3_mo_phong}
+
+\clearpage
+% Chương 3: Kết luận và hướng phát triển (Cả nhóm)
+\input{chapters/chap3_ket_luan}
+
+\clearpage
+% Tài liệu tham khảo
+\input{reference}
+
+\end{document}
+

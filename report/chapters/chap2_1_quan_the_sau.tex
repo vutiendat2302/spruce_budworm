@@ -1,0 +1,714 @@
+% ==============================================================================
+% CHƯƠNG 2 - MỤC 2.1: PHÂN TÍCH ĐỊNH TÍNH ĐỘNG LỰC QUẦN THỂ SÂU
+% Người phụ trách: Vũ Tiến Đạt
+% ==============================================================================
+
+\subsection{Phân tích định tính động lực quần thể sâu}
+
+Dựa trên cách phân chia biến nhanh và biến chậm đã trình bày ở Chương~1, nhóm tập trung phân tích sự thay đổi của mật độ sâu $B(t)$ trong khoảng thời gian ngắn. Trong giai đoạn này, trạng thái của rừng được giả sử thay đổi không đáng kể, vì vậy hai biến $S$ và $E$ được tạm coi là cố định.
+
+Với giả thiết trên, nhóm có thể nghiên cứu riêng phương trình của $B$ để xác định các trạng thái cân bằng, đánh giá tính ổn định và tìm hiểu những điều kiện có thể dẫn đến bùng phát dịch.
+
+\subsubsection{Thiết lập phương trình động lực học của quần thể sâu}
+
+Sự thay đổi của mật độ sâu theo thời gian chịu ảnh hưởng chủ yếu từ hai yếu tố: khả năng sinh trưởng tự nhiên của quần thể và hoạt động săn mồi của thiên địch.
+
+\paragraph{a. Sự tăng trưởng tự nhiên của quần thể sâu:}
+
+Khi chưa xét đến tác động của thiên địch, số lượng sâu được giả sử tăng trưởng theo mô hình logistic. Theo đó, quần thể sâu có thể phát triển nhanh khi nguồn thức ăn dồi dào, nhưng tốc độ tăng trưởng sẽ giảm dần khi mật độ sâu tiến gần đến giới hạn mà rừng có thể duy trì.
+
+Phương trình tăng trưởng được biểu diễn như sau:
+
+\begin{equation}
+    \left(\frac{dB}{dt}\right)_{\text{sinh trưởng}}
+    = r_B B\left(1-\frac{B}{K_B}\right).
+    \label{eq:budworm_logistic}
+\end{equation}
+
+Trong đó, $r_B$ là tốc độ tăng trưởng tự nhiên của quần thể sâu và $K_B$ là sức chứa môi trường.
+
+Từ phương trình~\eqref{eq:budworm_logistic}, có thể nhận xét:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Khi $0 < B < K_B$: Quần thể sâu có xu hướng tăng trưởng vì mật độ chưa vượt quá khả năng cung cấp thức ăn của rừng.
+
+    \item Khi $B = K_B$: Tốc độ tăng trưởng tự nhiên bằng 0, quần thể đạt đến giới hạn mà môi trường có thể duy trì theo mô hình logistic.
+
+    \item Khi $B > K_B$: Mật độ sâu vượt quá sức chứa môi trường, khiến quần thể có xu hướng suy giảm.
+\end{itemize}
+
+Các nhận xét trên chỉ xét thành phần tăng trưởng tự nhiên, chưa tính đến số sâu bị thiên địch tiêu thụ.
+
+\paragraph{b. Hoạt động săn mồi của thiên địch:}
+
+Trong hệ sinh thái rừng, các loài chim ăn côn trùng góp phần kiểm soát số lượng sâu. Tuy nhiên, khả năng săn mồi của chim không tăng mãi theo số lượng sâu mà bị giới hạn bởi khả năng tìm kiếm và tiêu thụ thức ăn.
+
+Để mô tả đặc điểm này, nhóm sử dụng hàm săn mồi Holling loại III theo mô hình của Ludwig và cộng sự \cite[tr.~317, phương trình~(2)]{Ludwig1978}:
+
+\begin{equation}
+    g(B)=\beta\frac{B^2}{\alpha^2+B^2}.
+    \label{eq:holling_type3}
+\end{equation}
+
+Trong đó, $\beta$ là tốc độ săn mồi cực đại và $\alpha$ là mật độ sâu tại đó hoạt động săn mồi đạt một nửa mức tối đa.
+
+Từ phương trình trên, có thể thấy hoạt động săn mồi thay đổi theo mật độ sâu như sau:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Khi mật độ sâu thấp: Chim tiêu thụ tương đối ít sâu. Điều này có thể liên quan đến việc sâu khó được phát hiện và chim còn sử dụng các nguồn thức ăn khác.
+
+    \item Khi mật độ sâu tăng: Số sâu bị chim tiêu thụ tăng lên, góp phần hạn chế sự phát triển của quần thể.
+
+    \item Khi mật độ sâu rất cao: Khả năng săn mồi tiến gần đến giới hạn $\beta$. Dù số lượng sâu tiếp tục tăng, chim không thể tiêu thụ nhiều hơn mức tối đa này.
+\end{itemize}
+
+Như vậy, thiên địch có khả năng hạn chế sự gia tăng của quần thể sâu, nhưng hiệu quả kiểm soát phụ thuộc vào mật độ sâu và giới hạn săn mồi của chúng.
+
+\paragraph{c. Phương trình động lực học của quần thể sâu:}
+
+Từ hai thành phần đã phân tích, tốc độ thay đổi mật độ sâu được xác định bằng tốc độ tăng trưởng tự nhiên trừ đi số sâu bị thiên địch tiêu thụ.
+
+Kết hợp phương trình~\eqref{eq:budworm_logistic} và phương trình~\eqref{eq:holling_type3}, ta thu được:
+
+\begin{equation}
+    \boxed{
+    \frac{dB}{dt}
+    =
+    \underbrace{r_B B\left(1-\frac{B}{K_B}\right)}_{\text{Tăng trưởng tự nhiên}}
+    -
+    \underbrace{\beta\frac{B^2}{\alpha^2+B^2}}_{\text{Sâu bị thiên địch tiêu thụ}}
+    }
+    \label{eq:budworm_ode}
+\end{equation}
+
+Đây là phương trình vi phân phi tuyến mô tả sự thay đổi của mật độ sâu khi trạng thái rừng được giữ cố định \cite{Ludwig1978}.
+
+Phương trình cho thấy mật độ sâu tăng khi tốc độ sinh trưởng lớn hơn mức tiêu thụ của thiên địch và giảm trong trường hợp ngược lại. Khi hai thành phần bằng nhau, mật độ sâu không thay đổi, tạo thành một trạng thái cân bằng của mô hình.
+
+Tuy nhiên, không phải trạng thái cân bằng nào cũng ổn định. Khi điều kiện môi trường thay đổi, một số trạng thái cân bằng có thể xuất hiện hoặc biến mất, khiến mật độ sâu chuyển sang mức cao hoặc thấp hơn.
+
+Để thuận tiện cho việc tìm và phân tích các trạng thái cân bằng này, nhóm tiếp tục chuẩn hóa phương trình nhằm giảm số lượng tham số cần khảo sát.
+
+
+\subsubsection{Chuẩn hóa các biến và tham số}
+
+Phương trình~\eqref{eq:budworm_ode} gồm bốn tham số $r_B$, $K_B$, $\beta$ và $\alpha$. Để đơn giản hóa việc tìm các trạng thái cân bằng và phân tích tính ổn định, nhóm tiến hành chuẩn hóa các biến và tham số, đưa phương trình về dạng chỉ còn hai tham số cần khảo sát \cite{Ludwig1978,Strogatz2015}.
+
+\paragraph{Bước 1. Chuẩn hóa mật độ sâu:}
+
+Trước tiên, sử dụng $\alpha$ làm giá trị tham chiếu để chuẩn hóa mật độ sâu $B$. Đặt:
+
+\begin{equation*}
+    \mu = \frac{B}{\alpha}
+    \quad \Longleftrightarrow \quad
+    B = \alpha\mu,
+    \qquad \mu \ge 0.
+\end{equation*}
+
+Khi đó, $\mu$ biểu diễn mật độ sâu so với mức tham chiếu $\alpha$. Chẳng hạn, $\mu = 1$ tương ứng với $B = \alpha$, còn $\mu = 2$ nghĩa là mật độ sâu lớn gấp hai lần $\alpha$.
+
+Thay $B = \alpha\mu$ vào phương trình~\eqref{eq:budworm_ode}, ta được:
+
+\begin{equation*}
+    \alpha\frac{d\mu}{dt}
+    =
+    r_B\alpha\mu
+    \left(1-\frac{\alpha\mu}{K_B}\right)
+    -
+    \beta\frac{\mu^2}{1+\mu^2}.
+\end{equation*}
+
+\paragraph{Bước 2. Chuẩn hóa thời gian và rút gọn tham số:}
+
+Chia cả hai vế của phương trình trên cho $\beta > 0$, ta có:
+
+\begin{equation*}
+    \frac{\alpha}{\beta}\frac{d\mu}{dt}
+    =
+    \frac{\alpha r_B}{\beta}\mu
+    \left(1-\frac{\alpha\mu}{K_B}\right)
+    -
+    \frac{\mu^2}{1+\mu^2}.
+\end{equation*}
+
+Tiếp theo, đặt biến thời gian chuẩn hóa:
+
+\begin{equation*}
+    \tau = \frac{\beta}{\alpha}t.
+\end{equation*}
+
+Theo quy tắc đạo hàm hàm hợp:
+
+\begin{equation*}
+    \frac{d\mu}{d\tau}
+    =
+    \frac{\alpha}{\beta}\frac{d\mu}{dt}.
+\end{equation*}
+
+Đồng thời, đặt hai tham số mới:
+
+\begin{equation}
+    R = \frac{\alpha r_B}{\beta} > 0,
+    \qquad
+    Q = \frac{K_B}{\alpha} > 0.
+    \label{eq:RQ_def}
+\end{equation}
+
+Trong đó:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item $R$ thể hiện mối quan hệ giữa khả năng tăng trưởng của quần thể sâu và khả năng kiểm soát của thiên địch. Khi các yếu tố khác không đổi, $R$ càng lớn thì sự tăng trưởng của sâu càng chiếm ưu thế.
+
+    \item $Q$ cho biết sức chứa môi trường lớn gấp bao nhiêu lần mật độ sâu nửa bão hòa $\alpha$. Giá trị $Q$ càng lớn cho thấy rừng có khả năng duy trì mật độ sâu cao hơn so với mức tham chiếu này.
+\end{itemize}
+
+Thay các biến và tham số chuẩn hóa vừa đặt vào phương trình ở trên, ta thu được phương trình chuẩn hóa:
+
+\begin{equation}
+    \boxed{
+    \frac{d\mu}{d\tau}
+    =
+    f(\mu;R,Q)
+    =
+    R\mu\left(1-\frac{\mu}{Q}\right)
+    -
+    \frac{\mu^2}{1+\mu^2}
+    }
+    \label{eq:nondim_ode}
+\end{equation}
+
+Như vậy, phương trình ban đầu với bốn tham số đã được rút gọn thành phương trình chỉ còn hai tham số $R$ và $Q$. Phép biến đổi này giúp đơn giản hóa quá trình tính toán mà vẫn giữ được các đặc điểm động lực học của mô hình.
+
+Trong phần tiếp theo, nhóm sử dụng phương trình~\eqref{eq:nondim_ode} để xác định các trạng thái cân bằng của quần thể sâu và khảo sát điều kiện tồn tại của chúng.
+
+% ==============================================================
+% 2.1.3. CÁC TRẠNG THÁI CÂN BẰNG
+% ==============================================================
+\subsubsection{Xác định các điểm cân bằng và điều kiện tồn tại}
+
+Trạng thái cân bằng là trạng thái mà mật độ sâu không thay đổi theo thời gian. Từ phương trình~\eqref{eq:nondim_ode}, nhóm đặt $\dfrac{d\mu}{d\tau}=0$ và thu được:
+
+\begin{equation*}
+    \mu\left[R\left(1-\frac{\mu}{Q}\right)-\frac{\mu}{1+\mu^2}\right]=0.
+\end{equation*}
+
+Phương trình trên cho phép xác định hai nhóm nghiệm: nghiệm bằng 0 và các nghiệm dương.
+
+\paragraph{1. Điểm cân bằng $\mu_0=0$:}
+
+\begin{equation*}
+    \mu_0=0 \quad\Longleftrightarrow\quad B_0=0.
+\end{equation*}
+
+Nghiệm $\mu_0=0$ tương ứng với trạng thái không có sâu trong rừng. Khi thay $\mu=0$ vào phương trình, tốc độ thay đổi mật độ sâu luôn bằng 0, bất kể giá trị dương của $R$ và $Q$. Vì vậy, đây luôn là một điểm cân bằng của mô hình.
+
+\paragraph{2. Các điểm cân bằng dương ($\mu>0$):}
+
+Với $\mu>0$, chia cả hai vế của phương trình cân bằng trên cho $\mu$, ta được:
+
+\begin{equation}
+    \underbrace{R\left(1-\frac{\mu}{Q}\right)}_{y_1(\mu)}
+    =
+    \underbrace{\frac{\mu}{1+\mu^2}}_{y_2(\mu)}.
+    \label{eq:positive_equilibria}
+\end{equation}
+
+Vế trái biểu diễn mức tăng trưởng tính trên một đơn vị mật độ sâu, còn vế phải biểu diễn mức sâu bị thiên địch tiêu thụ trên cùng đơn vị mật độ. Tại trạng thái cân bằng, hai mức này bằng nhau.
+
+Quy đồng và chuyển các số hạng về một vế, ta được phương trình bậc ba:
+
+\begin{equation}
+    \frac{R}{Q}\mu^3-R\mu^2
+    +\left(1+\frac{R}{Q}\right)\mu-R=0.
+    \label{eq:cubic_mu}
+\end{equation}
+
+Gọi $p(\mu)$ là vế trái của phương trình~\eqref{eq:cubic_mu}. Ta có $p(0)=-R<0$ và $p(Q)=Q>0$. Theo định lý giá trị trung gian, phương trình luôn có ít nhất một nghiệm dương trong khoảng $(0,Q)$. Tùy theo giá trị của $R$ và $Q$, phương trình có thể có một hoặc ba nghiệm dương phân biệt. Tại ranh giới chuyển giữa hai trường hợp, các nghiệm có thể trùng nhau.
+
+Để quan sát các nghiệm này, nhóm xét hai đồ thị trong phương trình~\eqref{eq:positive_equilibria}:
+
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Đường thẳng $y_1(\mu)=R(1-\mu/Q)$:}
+    Biểu diễn tốc độ tăng trưởng của quần thể sâu trên mỗi cá thể. Đường thẳng đi qua hai điểm $(0,R)$ và $(Q,0)$, có độ dốc $-R/Q<0$. Điều này cho thấy khi mật độ sâu tăng, tốc độ tăng trưởng trên mỗi cá thể giảm dần do nguồn thức ăn bị giới hạn. Vị trí và độ dốc của đường thẳng phụ thuộc vào hai tham số $R$ và $Q$.
+
+    \item \textbf{Đường cong $y_2(\mu)=\mu/(1+\mu^2)$:}
+    Biểu diễn mức độ sâu bị thiên địch tiêu thụ trên mỗi cá thể sau khi chuẩn hóa. Đường cong không phụ thuộc vào $R$ và $Q$. Để xác định sự thay đổi của hàm số, ta tính đạo hàm:
+
+    \begin{equation*}
+        y_2'(\mu)=\frac{1-\mu^2}{(1+\mu^2)^2}.
+    \end{equation*}
+
+    Từ dấu của đạo hàm, ta thấy hàm số tăng khi $0<\mu<1$, đạt giá trị lớn nhất bằng $1/2$ tại $\mu=1$, sau đó giảm dần khi $\mu>1$. Điều này cho thấy mức độ săn mồi tính trên mỗi cá thể sâu ban đầu tăng theo mật độ sâu, nhưng sẽ giảm khi số lượng sâu trở nên quá lớn.
+\end{itemize}
+
+Giao điểm của hai đồ thị thể hiện những trạng thái mà tốc độ tăng trưởng và mức độ sâu bị thiên địch tiêu thụ trên mỗi cá thể bằng nhau. Đây chính là các điểm cân bằng dương của quần thể sâu. Các giao điểm của hai đồ thị tương ứng với những trạng thái cân bằng dương của quần thể sâu, được minh họa trong Hình~\ref{fig:equilibrium_intersections}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{pictures/qualitative_analysis/fig1_equilibria.png}
+    \caption[Xác định các điểm cân bằng qua giao điểm đồ thị]{Xác định các trạng thái cân bằng của quần thể sâu thông qua giao điểm giữa hai đồ thị $y_1(\mu)$ và $y_2(\mu)$ \cite{Ludwig1978}.}
+    \label{fig:equilibrium_intersections}
+\end{figure}
+
+
+
+Số lượng điểm cân bằng dương phụ thuộc vào giá trị của hai tham số $R$ và $Q$. Dựa trên số giao điểm giữa hai đồ thị $y_1(\mu)$ và $y_2(\mu)$, ta xét ba trường hợp:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{Một điểm cân bằng dương:}
+    Hai đồ thị chỉ giao nhau tại một điểm có mật độ sâu dương. Tùy thuộc vào giá trị của $R$ và $Q$, điểm cân bằng này có thể tương ứng với mật độ sâu thấp hoặc cao.
+
+    \item \textbf{Ba điểm cân bằng dương:}
+    Hai đồ thị cắt nhau tại ba điểm phân biệt $\mu_-<\mu_c<\mu_+$. Chúng lần lượt tương ứng với các trạng thái mật độ sâu thấp, trung gian và cao.
+
+    \item \textbf{Các điểm cân bằng trùng nhau:}
+    Khi hai đồ thị tiếp xúc, hai nghiệm cân bằng có thể nhập thành một nghiệm kép. Tại một trường hợp đặc biệt, cả ba nghiệm dương có thể trùng nhau. Đây là những trường hợp mà số điểm cân bằng có thể thay đổi khi các tham số biến thiên.
+\end{enumerate}
+
+Như vậy, phương trình có thể có một hoặc ba điểm cân bằng dương phân biệt trong các trường hợp thông thường, và xuất hiện nghiệm trùng nhau tại những giá trị tham số đặc biệt.
+
+Để xác định quần thể sâu có xu hướng duy trì ở trạng thái nào, nhóm tiếp tục phân tích tính ổn định của các điểm cân bằng. Các điều kiện cụ thể khiến số điểm cân bằng thay đổi sẽ được trình bày trong phần phân tích rẽ nhánh.
+
+
+
+
+
+% ==============================================================
+% 2.1.4. PHÂN TÍCH TÍNH ỔN ĐỊNH
+% ==============================================================
+
+\subsubsection{Phân tích tính ổn định của các điểm cân bằng}
+
+Một điểm cân bằng được xem là ổn định nếu mật độ sâu có xu hướng quay trở lại mức cân bằng sau một thay đổi nhỏ. Ngược lại, nếu mật độ sâu có xu hướng rời xa mức đó thì điểm cân bằng không ổn định.
+
+Với $R,Q>0$ cố định, xét phương trình:
+
+\begin{equation*}
+    \frac{d\mu}{d\tau}
+    =f(\mu)
+    =\mu\left[y_1(\mu)-y_2(\mu)\right].
+\end{equation*}
+
+Để đánh giá tính ổn định tại điểm cân bằng $\mu^*$, ta xét dấu của đạo hàm $f'(\mu^*)$. Cụ thể, nếu $f'(\mu^*)<0$ thì điểm cân bằng ổn định tiệm cận cục bộ, nếu $f'(\mu^*)>0$ thì điểm cân bằng không ổn định. Trường hợp $f'(\mu^*)=0$ cần được phân tích thêm vì chưa thể kết luận chỉ từ đạo hàm bậc nhất.
+
+\paragraph{1. Phân tích điểm cân bằng $\mu_0=0$:}
+
+Lấy đạo hàm của phương trình~\eqref{eq:nondim_ode} theo $\mu$, ta được:
+
+\begin{equation*}
+    f'(\mu)
+    =
+    R\left(1-\frac{2\mu}{Q}\right)
+    -
+    \frac{2\mu}{(1+\mu^2)^2}.
+\end{equation*}
+
+Tại $\mu_0=0$, thay vào biểu thức trên:
+
+\begin{equation*}
+    f'(0)=R>0.
+\end{equation*}
+
+Do đó, $\mu_0=0$ là điểm cân bằng không ổn định. Điều này có nghĩa là khi xuất hiện một lượng sâu nhỏ trong rừng, quần thể có xu hướng tăng lên thay vì quay về trạng thái không có sâu.
+
+Tuy nhiên, nếu ban đầu hoàn toàn không có sâu ($B(0)=0$), mô hình vẫn duy trì trạng thái $B(t)=0$ do không có nguồn sâu mới xuất hiện từ bên ngoài.
+
+\paragraph{2. Phân tích các điểm cân bằng dương:}
+
+Từ biểu thức $f(\mu)=\mu[y_1(\mu)-y_2(\mu)]$, lấy đạo hàm theo $\mu$:
+
+\begin{equation*}
+    f'(\mu)
+    =
+    y_1(\mu)-y_2(\mu)
+    +
+    \mu\left[y_1'(\mu)-y_2'(\mu)\right].
+\end{equation*}
+
+Tại điểm cân bằng dương $\mu^*$, ta có $y_1(\mu^*)=y_2(\mu^*)$. Vì vậy:
+
+\begin{equation}
+    \boxed{
+    f'(\mu^*)
+    =
+    \mu^*\left[
+    y_1'(\mu^*)-y_2'(\mu^*)
+    \right]
+    }
+    \label{eq:f_prime_geometric}
+\end{equation}
+
+Biểu thức này cho phép xác định tính ổn định thông qua độ dốc của hai đồ thị $y_1$ và $y_2$ tại điểm giao nhau.
+
+Xét trường hợp mô hình có ba điểm cân bằng dương phân biệt:
+
+\begin{equation*}
+    0<\mu_-<\mu_c<\mu_+.
+\end{equation*}
+
+Với $f(\mu)=\mu[y_1(\mu)-y_2(\mu)]$ và $\mu>0$, ta có:
+
+\begin{equation*}
+    \begin{cases}
+        f(\mu)>0 & \text{khi } y_1(\mu)>y_2(\mu),\\
+        f(\mu)<0 & \text{khi } y_1(\mu)<y_2(\mu).
+    \end{cases}
+\end{equation*}
+
+Như vậy, nếu tốc độ tăng trưởng trên mỗi cá thể lớn hơn mức bị săn mồi thì mật độ sâu tăng. Ngược lại, mật độ sâu giảm.
+
+Dựa vào vị trí của ba giao điểm, dấu của $f(\mu)$ thay đổi như sau:
+
+\begin{equation*}
+\begin{aligned}
+    f(\mu)&>0, &&0<\mu<\mu_-,\\
+    f(\mu)&<0, &&\mu_-<\mu<\mu_c,\\
+    f(\mu)&>0, &&\mu_c<\mu<\mu_+,\\
+    f(\mu)&<0, &&\mu>\mu_+.
+\end{aligned}
+\end{equation*}
+
+Từ đó, ta xác định được:
+
+\begin{equation*}
+    \boxed{
+    f'(\mu_-)<0,\qquad
+    f'(\mu_c)>0,\qquad
+    f'(\mu_+)<0.
+    }
+\end{equation*}
+
+Kết quả cho thấy hai điểm cân bằng ở mật độ thấp và cao đều ổn định, trong khi điểm cân bằng trung gian không ổn định. Ý nghĩa của từng trạng thái được tổng hợp trong Bảng~\ref{tab:stability_summary}.
+
+% --- BẢNG 2.1: TỔNG HỢP TÍNH ỔN ĐỊNH ---
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabular}{@{}
+        >{\centering\arraybackslash}p{2.5cm}
+        >{\centering\arraybackslash}p{2.8cm}
+        >{\centering\arraybackslash}p{2.8cm}
+        >{\raggedright\arraybackslash}p{6.0cm}
+        @{}}
+
+        \toprule
+        \textbf{Điểm cân bằng}
+        & \textbf{Dấu đạo hàm}
+        & \textbf{Tính ổn định}
+        & \textbf{Ý nghĩa sinh thái} \\
+        \midrule
+
+        $\mu_0=0$
+        & $f'(0)>0$
+        & Không ổn định
+        & Trạng thái không có sâu, nếu xuất hiện sâu, mật độ có xu hướng tăng. \\
+
+        \addlinespace[5pt]
+
+        $\mu_-$
+        & $f'(\mu_-)<0$
+        & Ổn định
+        & Quần thể có xu hướng duy trì ở mật độ thấp. \\
+
+        \addlinespace[5pt]
+
+        $\mu_c$
+        & $f'(\mu_c)>0$
+        & Không ổn định
+        & Ngưỡng phân chia giữa trạng thái mật độ thấp và mật độ cao. \\
+
+        \addlinespace[5pt]
+
+        $\mu_+$
+        & $f'(\mu_+)<0$
+        & Ổn định
+        & Quần thể có xu hướng duy trì ở mật độ cao, tương ứng với trạng thái bùng phát dịch. \\
+
+        \bottomrule
+
+    \end{tabular}
+
+    \caption[Tính ổn định của các điểm cân bằng]{
+    Tính ổn định của các điểm cân bằng trong trường hợp có ba nghiệm dương phân biệt.
+    }
+    \label{tab:stability_summary}
+\end{table}
+
+Kết quả phân tích cho thấy quần thể sâu có thể duy trì ở hai trạng thái ổn định khác nhau trong cùng một điều kiện môi trường. Việc quần thể tiến về trạng thái nào phụ thuộc vào mật độ sâu ban đầu so với ngưỡng $\mu_c$.
+
+
+% ==============================================================
+% 2.1.5. PHÂN TÍCH RẼ NHÁNH VÀ CƠ CHẾ BÙNG PHÁT DỊCH
+% ==============================================================
+
+\subsubsection{Phân tích rẽ nhánh và cơ chế bùng phát dịch}
+
+Ở các phần trước, nhóm đã xác định được các điểm cân bằng và tính ổn định của quần thể sâu khi $R$ và $Q$ không đổi. Tuy nhiên, trong thực tế, sự phát triển và suy giảm của rừng có thể làm thay đổi các tham số này theo thời gian.
+
+Khi các tham số thay đổi đến những giá trị nhất định, hai điểm cân bằng có thể tiến lại gần nhau, trùng nhau rồi biến mất. Hiện tượng này được gọi là rẽ nhánh saddle-node \cite{Strogatz2015}.
+
+Để xác định những điều kiện có thể dẫn đến sự chuyển trạng thái của quần thể sâu, nhóm tiến hành tìm các ngưỡng rẽ nhánh và khảo sát ảnh hưởng của chúng đến mật độ sâu.
+
+\paragraph{1. Xác định các ngưỡng rẽ nhánh:}
+
+Tại điểm xảy ra rẽ nhánh saddle-node, hai nghiệm cân bằng trùng nhau. Khi đó, hàm $f(\mu;R,Q)$ phải thỏa mãn đồng thời hai điều kiện:
+
+\begin{equation*}
+    \begin{cases}
+        f(\mu;R,Q)=0,\\
+        f'(\mu;R,Q)=0.
+    \end{cases}
+\end{equation*}
+
+Với các điểm cân bằng dương, điều kiện trên tương đương với việc hai đồ thị $y_1(\mu)$ và $y_2(\mu)$ tiếp xúc nhau, nghĩa là có cùng giá trị và cùng độ dốc tại điểm tiếp xúc.
+
+Từ đó, ta có hệ phương trình:
+
+\begin{equation}
+    \begin{cases}
+        R\left(1-\dfrac{\mu}{Q}\right)
+        =\dfrac{\mu}{1+\mu^2},\\[10pt]
+        -\dfrac{R}{Q}
+        =\dfrac{1-\mu^2}{(1+\mu^2)^2}.
+    \end{cases}
+    \label{eq:tangency_system}
+\end{equation}
+
+Do $R,Q>0$ nên $-R/Q<0$. Vì vậy, từ phương trình thứ hai, ta suy ra:
+
+\begin{equation*}
+    1-\mu^2<0
+    \quad\Longrightarrow\quad
+    \mu>1.
+\end{equation*}
+
+Điều này cho thấy điểm tiếp xúc chỉ có thể xuất hiện trên phần đi xuống của đường cong $y_2(\mu)$.
+
+Tiếp theo, từ phương trình thứ hai của hệ~\eqref{eq:tangency_system}, ta có:
+
+\begin{equation*}
+    \frac{R}{Q}
+    =\frac{\mu^2-1}{(1+\mu^2)^2}.
+\end{equation*}
+
+Thay vào phương trình thứ nhất:
+
+\begin{equation*}
+    R-\frac{\mu(\mu^2-1)}{(1+\mu^2)^2}
+    =\frac{\mu}{1+\mu^2}.
+\end{equation*}
+
+Rút gọn, ta thu được:
+
+\begin{equation*}
+    R(\mu)=\frac{2\mu^3}{(1+\mu^2)^2}.
+\end{equation*}
+
+Thay biểu thức của $R$ vào điều kiện tiếp xúc, ta tiếp tục tìm được:
+
+\begin{equation*}
+    Q(\mu)=\frac{2\mu^3}{\mu^2-1}.
+\end{equation*}
+
+Như vậy, các giá trị tham số tại đó xảy ra rẽ nhánh được xác định bởi:
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        R(\mu)&=\frac{2\mu^3}{(1+\mu^2)^2},\\[6pt]
+        Q(\mu)&=\frac{2\mu^3}{\mu^2-1},
+        \qquad \mu>1.
+    \end{aligned}
+    }
+    \label{eq:bifurcation_parametric}
+\end{equation}
+
+Hai biểu thức này cho phép xác định những giá trị của $R$ và $Q$ mà tại đó số lượng điểm cân bằng dương có thể thay đổi.
+
+\paragraph{2. Xác định điểm tới hạn và các trường hợp rẽ nhánh:}
+
+Từ phương trình~\eqref{eq:bifurcation_parametric}, nhóm tiếp tục tìm giá trị nhỏ nhất của $Q$ để xác định điều kiện xuất hiện nhiều điểm cân bằng dương.
+
+Lấy đạo hàm của $Q(\mu)$ và $R(\mu)$ theo $\mu$, ta được:
+
+\begin{equation*}
+    \begin{aligned}
+        \frac{dQ}{d\mu}
+        &=\frac{2\mu^2(\mu^2-3)}{(\mu^2-1)^2},\\[6pt]
+        \frac{dR}{d\mu}
+        &=\frac{2\mu^2(3-\mu^2)}{(1+\mu^2)^3}.
+    \end{aligned}
+\end{equation*}
+
+Cả hai đạo hàm đều bằng 0 tại:
+
+\begin{equation*}
+    \mu_{\text{cusp}}=\sqrt{3}.
+\end{equation*}
+
+Thay giá trị này vào phương trình~\eqref{eq:bifurcation_parametric}, ta xác định được tọa độ điểm tới hạn:
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        Q_{\text{cusp}}&=3\sqrt{3}\approx5.196,\\
+        R_{\text{cusp}}&=\frac{3\sqrt{3}}{8}\approx0.6495.
+    \end{aligned}
+    }
+    \label{eq:cusp_coordinates}
+\end{equation}
+
+Điểm này được gọi là cusp point, đánh dấu nơi hai đường rẽ nhánh gặp nhau và ba nghiệm cân bằng dương trùng nhau.
+
+Từ kết quả trên, ta xét ba trường hợp chính:
+
+\begin{itemize}[leftmargin=1.5cm]
+
+    \item \textbf{Khi $0<Q<3\sqrt{3}$:}
+    Mô hình luôn chỉ có một điểm cân bằng dương với mọi $R>0$. Khi $R$ thay đổi, mật độ sâu cân bằng thay đổi liên tục và không xuất hiện hiện tượng chuyển trạng thái đột ngột do rẽ nhánh saddle-node.
+
+    \item \textbf{Khi $Q>3\sqrt{3}$:}
+    Mô hình có thể xuất hiện ba điểm cân bằng dương nếu $R$ nằm giữa hai ngưỡng $R_{\text{down}}$ và $R_{\text{up}}$.
+
+    Trong khoảng này, quần thể sâu có hai trạng thái cân bằng ổn định ở mật độ thấp và cao, được phân chia bởi một điểm cân bằng không ổn định.
+
+    \item \textbf{Khi $Q=3\sqrt{3}$:}
+    Đây là giá trị giới hạn giữa hai trường hợp trên. Đặc biệt, nếu $R=3\sqrt{3}/8$, ba nghiệm cân bằng dương trùng nhau tại $\mu=\sqrt{3}$.
+
+\end{itemize}
+
+Với $Q>3\sqrt{3}$, hai ngưỡng rẽ nhánh có ý nghĩa như sau:
+
+\begin{itemize}[leftmargin=1.5cm]
+
+    \item $R_{\text{up}}$: Ngưỡng mà trạng thái cân bằng mật độ thấp và trạng thái trung gian trùng nhau rồi biến mất. Khi $R$ tăng vượt ngưỡng này, quần thể sâu có thể chuyển sang trạng thái mật độ cao.
+
+    \item $R_{\text{down}}$: Ngưỡng mà trạng thái cân bằng mật độ cao và trạng thái trung gian trùng nhau rồi biến mất. Khi $R$ giảm xuống dưới ngưỡng này, quần thể sâu có thể chuyển về trạng thái mật độ thấp.
+
+\end{itemize}
+
+Các ngưỡng trên không cố định mà phụ thuộc vào $Q$. Quan hệ giữa hai tham số và các vùng cân bằng được minh họa trong Hình~\ref{fig:parameter_plane_cusp}.
+
+% --- HÌNH 2.2: MIỀN RẼ NHÁNH TRÊN MẶT PHẲNG (Q, R) ---
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{pictures/qualitative_analysis/fig2_cusp_plane.png}
+    \caption[Miền rẽ nhánh trên mặt phẳng tham số]{
+    Các ngưỡng rẽ nhánh và vùng tồn tại nhiều trạng thái cân bằng trên mặt phẳng tham số $(Q,R)$ \cite{Ludwig1978}.
+    }
+    \label{fig:parameter_plane_cusp}
+\end{figure}
+
+\paragraph{3. Hiện tượng trễ trong quá trình bùng phát và suy giảm dịch:}
+
+Một kết quả quan trọng của phân tích rẽ nhánh là ngưỡng khiến dịch bùng phát có thể khác với ngưỡng khiến dịch suy giảm. Hiện tượng này được gọi là hysteresis, hay hiện tượng trễ.
+
+Để làm rõ, nhóm xét trường hợp cố định $Q=10$. Khi giải hệ điều kiện tiếp xúc~\eqref{eq:tangency_system}, ta thu được hai ngưỡng:
+
+\begin{equation*}
+    \boxed{
+    R_{\text{down}}\approx0.384,
+    \qquad
+    R_{\text{up}}\approx0.560.
+    }
+\end{equation*}
+
+Khi $R$ thay đổi đủ chậm, có thể mô tả diễn biến của quần thể bằng cách theo dõi các nhánh cân bằng ổn định:
+
+\begin{enumerate}[leftmargin=1.5cm]
+
+    \item \textbf{Khi $R$ tăng:}
+
+    Ban đầu, quần thể sâu duy trì ở trạng thái mật độ thấp. Khi $R$ tăng, mật độ sâu cũng thay đổi nhưng chưa xảy ra bùng phát.
+
+    Ngay cả khi $R$ vượt qua ngưỡng $R_{\text{down}}\approx0.384$, trạng thái mật độ thấp vẫn tồn tại và ổn định.
+
+    Tại $R=R_{\text{up}}$, cân bằng mật độ thấp trùng với cân bằng trung gian. Khi $R$ tăng vượt ngưỡng này, cân bằng mật độ thấp biến mất và quần thể sâu có xu hướng tăng nhanh về nhánh mật độ cao.
+
+    \item \textbf{Khi $R$ giảm:}
+
+    Sau khi dịch đã bùng phát, nếu $R$ giảm xuống dưới $0.560$, quần thể sâu chưa nhất thiết quay về mật độ thấp vì trạng thái mật độ cao vẫn còn ổn định.
+
+    Để trạng thái mật độ cao biến mất, $R$ phải tiếp tục giảm đến ngưỡng $R_{\text{down}}\approx0.384$.
+
+    Khi vượt qua ngưỡng này theo chiều giảm, quần thể sâu có xu hướng giảm nhanh và chuyển trở lại trạng thái mật độ thấp.
+
+\end{enumerate}
+
+Như vậy, cùng một giá trị $R$ nằm giữa hai ngưỡng, quần thể sâu có thể duy trì ở mật độ thấp hoặc cao tùy thuộc vào trạng thái trước đó. Đây chính là đặc điểm quan trọng của hiện tượng trễ.
+
+Quá trình chuyển đổi giữa hai trạng thái được minh họa trong Hình~\ref{fig:hysteresis_loop}.
+
+% --- HÌNH 2.4: HIỆN TƯỢNG TRỄ ---
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{pictures/qualitative_analysis/fig3_hysteresis_loop.png}
+    \caption[Hiện tượng trễ trong quá trình bùng phát dịch]{
+    Sự thay đổi trạng thái cân bằng của quần thể sâu khi $R$ tăng và giảm, với $Q=10$.
+    }
+    \label{fig:hysteresis_loop}
+\end{figure}
+
+Kết quả phân tích cho thấy sự bùng phát dịch không chỉ phụ thuộc vào điều kiện môi trường tại một thời điểm, mà còn chịu ảnh hưởng từ trạng thái trước đó của quần thể sâu. Vì vậy, khi dịch đã bùng phát, việc đưa điều kiện môi trường trở lại mức trước khi xảy ra dịch chưa chắc đủ để quần thể sâu quay về mật độ thấp.
+
+Đây là cơ sở toán học để giải thích hiện tượng bùng phát và suy giảm dịch, đồng thời cho thấy việc lựa chọn thời điểm can thiệp có thể ảnh hưởng đáng kể đến hiệu quả kiểm soát.
+
+
+
+
+\subsubsection{Giải thích cơ chế bùng phát và suy giảm mật độ sâu từ các kết quả toán học}
+
+Từ kết quả phân tích điểm cân bằng, tính ổn định và hiện tượng rẽ nhánh, nhóm tiếp tục làm rõ mối liên hệ giữa sự phát triển của rừng và quá trình bùng phát dịch sâu róm.
+
+Dựa trên mô hình Ludwig--Jones--Holling (1978) \cite{Ludwig1978}, nhóm sử dụng các biểu thức mô tả sự phụ thuộc của sức chứa môi trường $K_B$ và tham số nửa bão hòa $\alpha$ vào trạng thái rừng:
+
+\begin{equation}
+    K_B(S,E)=K'S\frac{E^2}{T_E^2+E^2},
+    \qquad
+    \alpha(S,E)=\alpha'S\frac{E^2}{T_E^2+E^2}.
+    \label{eq:KB_alpha_SE}
+\end{equation}
+
+Thay vào các biểu thức chuẩn hóa đã thiết lập, nhóm thu được:
+
+\begin{equation}
+    \boxed{
+    Q=\frac{K'}{\alpha'},
+    \qquad
+    R(S,E)=\frac{\alpha'r_B}{\beta}
+    S\frac{E^2}{T_E^2+E^2}.
+    }
+    \label{eq:QR_as_functions_of_SE}
+\end{equation}
+
+Kết quả cho thấy $Q$ không đổi khi các tham số $K'$ và $\alpha'$ được giữ cố định, trong khi $R$ phụ thuộc vào diện tích cành $S$ và tình trạng tán lá $E$. Khi rừng phát triển, $R$ có xu hướng tăng. Ngược lại, khi tán lá suy giảm và cây bị tổn hại, $R$ có xu hướng giảm.
+
+Với $Q>3\sqrt{3}$, xét quần thể ban đầu ở nhánh mật độ thấp. Nếu biến động của rừng làm $R$ lần lượt vượt $R_{\text{up}}$ theo chiều tăng rồi giảm xuống dưới $R_{\text{down}}$, diễn biến của một đợt dịch theo cơ chế trên có thể được mô tả qua bốn giai đoạn:
+
+\begin{enumerate}[leftmargin=1.5cm]
+
+    \item \textbf{Giai đoạn phục hồi của rừng:}
+    Sau khi dịch suy giảm, quần thể sâu duy trì ở mật độ thấp, tạo điều kiện để tán lá phục hồi và diện tích cành tăng dần. Khi đó, tham số $R$ tăng theo sự phát triển của rừng, nhưng mật độ sâu vẫn có thể duy trì ở trạng thái cân bằng thấp.
+
+    \item \textbf{Giai đoạn bùng phát dịch:}
+    Khi $R$ vượt ngưỡng $R_{\text{up}}$, trạng thái cân bằng mật độ thấp biến mất. Quần thể sâu có xu hướng tăng nhanh và chuyển sang trạng thái mật độ cao, dẫn đến bùng phát dịch.
+
+    \item \textbf{Giai đoạn dịch duy trì:}
+    Mật độ sâu cao làm gia tăng mức độ phá hoại tán lá, khiến $E$ và có thể cả $S$ suy giảm. Mặc dù tham số $R$ bắt đầu giảm, quần thể sâu vẫn có thể duy trì ở mật độ cao do hiện tượng trễ.
+
+    \item \textbf{Giai đoạn suy giảm dịch:}
+    Khi $R$ giảm xuống dưới ngưỡng $R_{\text{down}}$, trạng thái cân bằng mật độ cao biến mất. Quần thể sâu có xu hướng giảm nhanh về mức thấp, làm giảm áp lực ăn lá và tạo điều kiện để rừng phục hồi.
+
+\end{enumerate}
+
+Hiện tượng trễ cho biết quần thể có xu hướng chuyển nhánh như thế nào khi đi qua các ngưỡng. Việc quỹ đạo của hệ ghép có đi qua cả hai ngưỡng hay lặp lại diễn biến này phụ thuộc vào động lực của rừng, bộ tham số và điều kiện ban đầu \cite[tr.~322--324, 330]{Ludwig1978}.
+
+Trên cơ sở đó, nhóm tiếp tục phân tích hệ phương trình mô tả sự biến động của $S$ và $E$ trong Mục~2.2, nhằm làm rõ tác động qua lại giữa quần thể sâu và sự phát triển của rừng.

@@ -1,0 +1,162 @@
+\section{Phân tích định tính}
+
+\begin{frame}{Bước 1: Xác định biến nhanh $B$, biến chậm $(S,E)$}
+\definecolor{cam}{HTML}{D85A30}
+\definecolor{xanh}{HTML}{185FA5}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\node[draw=black, fill=black!5, rounded corners=3pt, line width=0.6pt, text width=0.88\linewidth, minimum height=2.1cm, align=center, inner sep=4pt]{
+{\small \bfseries BIẾN NHANH}\\[0.02cm]
+{\bfseries $B$}\ {\small Mật độ quần thể sâu}\\[0.06cm]
+{\footnotesize Có thể biến đổi đáng kể trong thời gian ngắn.}\\[0.06cm]
+};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\node[draw=black, fill=black!5, rounded corners=3pt, line width=0.6pt, text width=0.88\linewidth, minimum height=2.1cm, align=center, inner sep=4pt]{
+{\small \bfseries BIẾN CHẬM}\\[0.02cm]
+{\bfseries  $(S,E)$}\ {\small Trạng thái nguồn thức ăn}\\[0.06cm]
+{\footnotesize Nguồn lá và tán rừng thay đổi, phục hồi chậm.}\\[0.06cm]};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\draw[gray!60, line width=0.5pt] (2.55,0.35) -- (2.55,-1.75);
+\node[anchor=east] at (2.4,0)    {Quần thể sâu $B$};
+\node[anchor=east] at (2.4,-0.65) {Nguồn lá};
+\node[anchor=east] at (2.4,-1.3)  {Cây rừng};
+\fill[cam,  rounded corners=2pt] (2.6,0.2)   rectangle (4.6,-0.2);
+\fill[xanh!85, rounded corners=2pt] (2.6,-0.45) rectangle (7.0,-0.85);
+\fill[xanh!85, rounded corners=2pt] (2.6,-1.1)  rectangle (10.4,-1.5);
+\node[white,font=\scriptsize\bfseries] at (3.6,0)     {vài tháng};
+\node[white,font=\scriptsize\bfseries] at (4.8,-0.65) {7--10 năm};
+\node[white,font=\scriptsize\bfseries] at (6.5,-1.3)  {nhiều thập kỷ};
+\draw[->, gray!70, line width=0.5pt] (2.6,-1.75) -- (10.6,-1.75) node[right, text=gray!80!black]{\tiny thời gian};
+\end{tikzpicture}
+
+
+\vspace{-0.15cm}
+
+\small Thang thời gian chênh lệch lớn nên tạm xem $(S,E)$ gần như cố định và phân tích động lực nhanh của $B$.
+
+
+\note{Các mốc 7--10 năm và 100--150 năm được giữ theo nội dung bản thảo người dùng cung cấp; cần đối chiếu đúng đoạn văn và nguồn trong bài báo trước khi chốt slide.}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Sự tăng trưởng của quần thể sâu}
+
+\vspace{0.03cm}
+\begin{block}{Phương trình logistic}
+    \centering
+    {\begin{equation}
+    \frac{dB}{dt}=r_B B\left(1-\frac{B}{K_B}\right)\tag{1}
+    \end{equation}}
+\end{block}
+
+Mô tả động lực học của biến nhanh (mật độ sâu $B$). Khi thức ăn dồi dào, quần thể tăng. Khi mật độ cao, cạnh tranh làm giảm tốc độ tăng trưởng tương đối.
+
+\vspace{0.15cm}
+\begin{columns}[T,onlytextwidth]
+    % --- CỘT TRÁI: KÝ HIỆU ---
+    \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=3.6cm, align=left, inner sep=7pt] {
+        {\footnotesize\bfseries\MakeUppercase{Ý nghĩa ký hiệu}}\\[0.15cm]
+        {\small\renewcommand{\arraystretch}{1.35}
+        \begin{tabular}{@{}c l@{}}
+            $B$   & Mật độ quần thể sâu \\
+            $t$   & Thời gian \\
+            $r_B$ & Tốc độ tăng trưởng nội tại \\
+            $K_B$ & Sức chứa môi trường
+        \end{tabular}}
+    };
+    \end{tikzpicture}
+    \end{column}
+
+    % --- CỘT PHẢI: TRẠNG THÁI ---
+    \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=3.6cm, align=left, inner sep=7pt] {
+        {\footnotesize\bfseries\MakeUppercase{Ba trạng thái}} \hfill {\scriptsize($r_B, K_B > 0$)}\\[0.15cm]
+        {\small\renewcommand{\arraystretch}{1.35}
+        \begin{tabular}{@{}l l@{}}
+            \textbf{Tăng trưởng} & $0 < B < K_B \implies B' > 0$ \\[0.1cm]
+            \textbf{Cân bằng}    & $B = K_B  \implies B' = 0$ \\[0.1cm]
+            \textbf{Suy giảm}    & $B > K_B \implies B' < 0$
+        \end{tabular}}
+    };
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+
+
+
+
+
+\begin{frame}{Tác động của thiên địch}
+\vspace{0.12cm}
+\begin{columns}[T,onlytextwidth]
+    % --- CỘT TRÁI: BLOCK HÀM SĂN MỒI ---
+    \begin{column}{0.48\textwidth}
+        \begin{block}{\small Hàm săn mồi bão hòa (Holling type III)}
+            \begin{equation}
+                g(B) = \beta \frac{B^2}{\alpha^2 + B^2} \tag{2}
+            \end{equation}
+            \vspace{-0.1cm}
+
+                {\footnotesize $\alpha$: Mật độ nửa bão hòa} \\
+               {\footnotesize $\beta$: Mức săn mồi cực đại}
+
+        \end{block}
+    \end{column}
+
+    % --- CỘT PHẢI: BẢNG MIỀN MẬT ĐỘ ---
+    \begin{column}{0.49\textwidth}
+        \vspace{0.1cm}
+        {\small\bfseries Ba miền mật độ sâu}\par
+        \vspace{0.2cm}
+        \centering
+        {\small\renewcommand{\arraystretch}{1.35}
+        \begin{tabular}{@{}c c c@{}}
+            \toprule
+            \textbf{Miền mật độ} & $g(B)$ \\
+            \midrule
+            $B \ll \alpha$ & $\approx \beta B^2/\alpha^2$ \\[0.15cm]
+            $B = \alpha$    &  $\beta/2$ \\[0.15cm]
+            $B \gg \alpha$ & $\to \beta$ \\
+            \bottomrule
+        \end{tabular}}
+    \end{column}
+\end{columns}
+
+\vspace{0.1cm}
+\begin{block}{Phương trình mật độ sâu $B$}
+    \centering
+    {\normalsize
+    \setlength{\abovedisplayskip}{0pt}
+    \setlength{\belowdisplayskip}{0pt}
+    \begin{equation}
+    \frac{dB}{dt}=
+    \underbrace{r_BB\left(1-\frac{B}{K_B}\right)}_{\text{\scriptsize sinh trưởng logistic}}
+    -\underbrace{\beta\frac{B^2}{\alpha^2+B^2}}_{\text{\scriptsize săn mồi bão hòa}}\tag{3}
+    \end{equation}}
+\end{block}
+\note{Quy ước của mô hình: $g(B)=B^2/(\alpha^2+B^2)$ là đáp ứng tương đối; $P(B)=\beta g(B)$ là hạng tử săn mồi bị trừ trực tiếp.}
+\end{frame}

@@ -1,0 +1,202 @@
+% TODO: Thiếu thư mục/file step5/5_1.tex
+% \input{step5/5_1.tex}
+
+\begin{frame}{Các tham số định lượng}
+
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{table}[htbp]
+\centering
+\caption{Giá trị các tham số cho thông tin Level II và Level III}
+\label{tab:parameter_values}
+
+\begin{tabular}{@{}c p{4.0cm} c c c@{}}
+\toprule
+\textbf{Ký hiệu} &
+\textbf{Mô tả} &
+\textbf{Đơn vị} &
+\textbf{Level II} &
+\textbf{Level III} \\
+\midrule
+
+$r_B$
+& Tốc độ tăng trưởng nội tại của sâu
+& /năm
+& 1.6
+& 1.52 \\
+
+$K'$
+& Mật độ sâu tối đa
+& sâu/cành
+& 100--300
+& 355 \\
+
+$\beta$
+& Số lượng sâu tối đa bị thiên địch ăn
+& sâu/acre/năm
+& 20\,000--36\,000
+& 43\,200 \\
+
+$\alpha'$
+& Mật độ sâu khi tốc độ săn mồi đạt một nửa mức tối đa
+& sâu/cành
+& 1--2
+& 1.11 \\
+
+$r_S$
+& Tốc độ tăng trưởng nội tại của cành
+& /năm
+& 0.15
+& 0.095 \\
+
+$K_S$
+& Mật độ cành tối đa
+& cành/acre
+& 24\,000
+& 25\,440 \\
+
+$K_E$
+& Mức năng lượng $E$ tối đa
+& --
+& 1.0
+& 1.0 \\
+
+$r_E$
+& Tốc độ tăng trưởng nội tại của năng lượng $E$
+& /năm
+& 1.0
+& 0.92 \\
+
+$P'$
+& Tốc độ tiêu thụ năng lượng $E$ của sâu
+& /sâu
+& 0.0015
+& 0.00195 \\
+
+$R$
+& $\alpha' r_B S / \beta$
+& --
+& 1.07--3.84
+& 0.994 ($S/K_S$) \\
+
+$Q$
+& $K' / \alpha'$
+& --
+& 50--300
+& 302 \\
+
+$M$
+& $P K' / (r_E K_E)$
+& --
+& 0.15--0.45
+& 0.71 \\
+
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\end{frame}
+
+\begin{frame}{Xây dựng kịch bản thực nghiệm}
+
+\begin{columns}[T, totalwidth=\textwidth]
+
+  % --- KỊCH BẢN 1 ---
+  \begin{column}{0.32\textwidth}
+    \setbeamercolor{block title}{bg=blue!80!black, fg=white}
+    \setbeamercolor{block body}{bg=blue!5, fg=black}
+    \begin{block}{\centering \textbf{KỊCH BẢN 1}}
+      \small
+      \centering
+      \textbf{$M < 0.25$} \\
+      \textit{(Rừng sống sót)}
+      
+      \vskip0.3em
+      \hrule
+      \vskip0.5em
+      
+      \vskip0.5em
+      \hrule
+      \vskip0.5em
+      
+      \fontsize{8}{10}\selectfont
+      \textbf{Ví dụ:} Rừng lá kim Bắc Mỹ (một phần).
+    \end{block}
+  \end{column}
+
+  % --- KỊCH BẢN 2 ---
+  \begin{column}{0.32\textwidth}
+    \setbeamercolor{block title}{bg=red!75!black, fg=white}
+    \setbeamercolor{block body}{bg=red!5, fg=black}
+    \begin{block}{\centering \textbf{KỊCH BẢN 2}}
+      \small
+      \centering
+      \textbf{$M > 0.25$} \\
+      \textit{(Rừng sụp đổ)}
+      
+      \vskip0.3em
+      \hrule
+      \vskip0.5em
+      
+      
+      \fontsize{8}{10}\selectfont
+      \textbf{Ví dụ:} New Brunswick, 1975 ($50$ triệu ha rừng balsam chết; cần 50--100 năm để tái sinh).
+    \end{block}
+  \end{column}
+
+  % --- KỊCH BẢN 3 ---
+  \begin{column}{0.32\textwidth}
+    \setbeamercolor{block title}{bg=orange!90!black, fg=white}
+    \setbeamercolor{block body}{bg=orange!5, fg=black}
+    \begin{block}{\centering \textbf{KỊCH BẢN 3}}
+      \small
+      \centering
+      \textbf{Thuốc diệt} \\
+      
+      \vskip0.3em
+      \hrule
+      \vskip0.5em
+      \vskip0.5em
+      \hrule
+      \vskip0.5em
+      
+      \fontsize{8}{10}\selectfont
+      \textbf{Ví dụ:} Canada 1950--70s (Phun DDT/Fenitrothion khiến rừng thoái hóa dần).
+    \end{block}
+  \end{column}
+
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Kết quả mô phỏng}
+\centering
+\begin{columns}[c, totalwidth=\textwidth]
+
+    % --- CỘT TRÁI: 2 ảnh M nhỏ và M lớn xếp dọc ---
+    \begin{column}{0.48\textwidth}
+        \centering
+        % Ảnh 1: M nhỏ
+        % TODO: Thiếu thư mục/ảnh images/step5/
+        % \includegraphics[width=\linewidth, height=0.35\textheight, keepaspectratio]{images/step5/kichban1_M_nho_11.png}\\[2pt]
+        {\small Kịch bản 1: $M<0.25$}
+        
+        \vskip 8pt
+        
+        % Ảnh 2: M lớn
+        % \includegraphics[width=\linewidth, height=0.35\textheight, keepaspectratio]{images/step5/kichban2_M_lon.png}\\[2pt]
+        {\small Kịch bản 2: $M>0.25$}
+    \end{column}
+
+    % --- CỘT PHẢI: Kịch bản 3 (Phun thuốc) căn giữa ---
+    \begin{column}{0.48\textwidth}
+        \centering
+        % \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{images/step5/kichban3_thuoc.png}\\[4pt]
+        {\small Kịch bản 3: Phun thuốc diệt côn trùng}
+    \end{column}
+
+\end{columns}
+\end{frame}

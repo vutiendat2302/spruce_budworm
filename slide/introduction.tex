@@ -1,0 +1,281 @@
+\section{Giới thiệu chung}
+
+\begin{frame}{Bối cảnh sinh thái}
+\begin{center}
+    {\large\bfseries SÂU RÓM VÂN SAM VÀ NHỮNG ĐỢT BÙNG PHÁT}\\[0.05cm]
+    {\small Một nhiễu loạn sinh thái quy mô cảnh quan tại rừng lá kim Bắc Mỹ}
+\end{center}
+
+\vspace{0cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{images/introduction/rung.jpeg}
+
+    \vspace{0.04cm}
+    {\scriptsize Rừng lá kim trong vùng chịu tác động}
+\end{column}
+\begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{images/introduction/run1g.jpeg}
+
+    \vspace{0.04cm}
+    {\scriptsize Tán rừng bị suy giảm nghiêm trọng}
+\end{column}
+\end{columns}
+
+\vspace{0cm}
+
+\begin{block}{Quy mô lịch sử}
+    \small Năm 1975, sâu róm vân sam gây rụng lá trên hơn 50 triệu ha rừng tại Canada.
+\end{block}
+
+{\tiny Nguồn số liệu: Natural Resources Canada, “Spruce budworm”.}
+
+\note{
+Đầu tiên, chúng ta xét hiện tượng bùng phát của sâu róm vân sam (eastern spruce budworm, tên khoa học \textit{Choristoneura fumiferana}) tại các khu rừng lá kim ở miền Đông Bắc Bắc Mỹ. Năm 1975, rụng lá do loài này được ghi nhận trên hơn 50 triệu hecta rừng tại Canada.
+
+Các ảnh cho thấy tác động có thể quan sát ở quy mô lâm phần và cảnh quan. Đây không chỉ là biến động của một quần thể côn trùng: khi tán cây bị mất lá trên diện rộng, chức năng và cấu trúc của hệ sinh thái rừng cũng chịu ảnh hưởng.
+}
+\end{frame}
+
+\begin{frame}{Tác nhân sinh học và hệ quả sinh thái}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.40\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.1cm,keepaspectratio]{images/introduction/spruc.jpeg}
+
+    \vspace{0.05cm}
+    {\scriptsize Sâu róm vân sam trên lá kim}
+\end{column}
+\begin{column}{0.57\textwidth}
+    {\small
+    \textbf{Tác nhân}\\[0.04cm]
+    Sâu róm vân sam (\textit{Choristoneura fumiferana} thường gọi là spruce budworm).
+
+    \vspace{0.12cm}
+    \textbf{Vật chủ chính}\\[0.04cm]
+    Linh sam balsam (\textit{Abies balsamea}) là vật chủ chính và đặc biệt dễ bị tổn thương. Ngoài ra còn có: Bạch vân sam (\textit{Picea glauca}),...
+
+    \vspace{0.12cm}
+    \textbf{Hệ quả của hiện tượng ăn lá kéo dài}
+    \begin{itemize}
+        \item Sinh trưởng của cây suy giảm.
+        \item Nhiều năm bị ăn lá nghiêm trọng có thể làm cây chết.
+        \item Cấu trúc và động lực phát triển của rừng thay đổi.
+    \end{itemize}
+    }
+\end{column}
+\end{columns}
+
+\vspace{0.08cm}
+
+\begin{block}{Câu hỏi:}
+    Điều gì khiến quần thể sâu duy trì ở mật độ thấp rồi chuyển sang một đợt bùng phát lớn?
+\end{block}
+
+{\tiny Sinh thái vật chủ: Natural Resources Canada, “Spruce budworm”.}
+
+\note{
+Tác nhân là sâu róm vân sam, tên khoa học là \textit{Choristoneura fumiferana}. Linh sam balsam (\textit{Abies balsamea}) là vật chủ chính trong ví dụ của Ludwig và cộng sự; bạch vân sam (\textit{Picea glauca}) cũng là một vật chủ.
+
+Sâu ăn lá làm giảm sinh trưởng của cây. Khi sự ăn lá nghiêm trọng lặp lại trong nhiều năm, cây có thể chết, kéo theo thay đổi về cấu trúc và động lực phát triển của rừng. Vì vậy, câu hỏi trọng tâm là: điều gì khiến quần thể sâu có thể ở mật độ thấp trong một thời gian, rồi tăng mạnh thành một đợt bùng phát? Đây là vấn đề ta sẽ phân tích bằng mô hình toán học về tương tác giữa sâu và hệ sinh thái rừng.
+}
+\end{frame}
+
+\begin{frame}{Cơ chế sinh thái}
+\begin{center}
+    {\small\bfseries Sâu róm vân sam, rừng và thiên địch tương tác như thế nào?}
+\end{center}
+\vspace{0cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.62\textwidth}
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    photo/.style={draw=blue!45!black,rounded corners=2pt,fill=blue!4,align=center,text width=2.55cm,inner sep=3pt,font=\scriptsize},
+    enemy/.style={draw=orange!70!black,rounded corners=2pt,fill=orange!8,inner sep=2pt}
+]
+\node[photo] (foliage) at (1.5,2.55) {
+    \includegraphics[width=2.1cm,height=1.2cm,keepaspectratio]{images/introduction/rung.jpeg}\\[-0.04cm]
+    \textbf{Cành cây chủ}\\[-0.04cm]
+    {\tiny diện tích cành ($S$); $K_B$ phụ thuộc $S$}
+};
+\node[photo] (budworm) at (5.8,2.55) {
+    \includegraphics[width=2.1cm,height=1.2cm,keepaspectratio]{images/introduction/spruc.jpeg}\\[-0.04cm]
+    \textbf{Sâu róm vân sam}\\[-0.04cm]
+    {\tiny quần thể ($B$)}
+};
+\node[enemy,minimum width=3.6cm,minimum height=1.0cm] (enemies) at (3.65,0.35) {};
+\fill[orange!80!black] (2.45,0.34) ellipse (0.22 and 0.11);
+\fill[orange!80!black] (2.63,0.41) circle (0.07);
+\fill[orange!80!black] (2.69,0.43)--(2.81,0.39)--(2.69,0.36)--cycle;
+\fill[orange!50!black] (2.31,0.36) ellipse (0.12 and 0.07);
+\draw[orange!80!black,line width=0.7pt] (2.42,0.24)--(2.40,0.16);
+\draw[orange!80!black,line width=0.7pt] (2.53,0.24)--(2.55,0.16);
+\node[align=left,text width=2.2cm,font=\scriptsize] at (4.02,0.35) {\textbf{Thiên địch tự nhiên}\\chim ăn côn trùng ·  ký sinh};
+\draw[->,very thick,teal!70!black] (foliage.east) to[bend left=16]
+    node[above,fill=white,inner sep=1pt,font=\tiny] {thức ăn (+)} (budworm.west);
+\draw[->,very thick,orange!85!black] (budworm.west) to[bend left=16]
+    node[below,fill=white,inner sep=1pt,font=\tiny] {ăn lá (-)} (foliage.east);
+\draw[->,very thick,red!75!black] (enemies.north east) to[bend left=12]
+    node[right,fill=white,inner sep=1pt,font=\tiny,align=left] {săn mồi / ký sinh\\(-)} (budworm.south);
+\end{tikzpicture}
+
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{block}{Ba mắt xích}
+    {\footnotesize
+    \textbf{$S$:} diện tích bề mặt cành; \textbf{$K_B$:} sức chứa quần thể sâu phụ thuộc vào $S$.\\[0.10cm]
+    \textbf{Quần thể sâu ($B$)} tăng khi điều kiện và nguồn thức ăn thuận lợi.\\[0.10cm]
+    \textbf{Thiên địch} gồm chim ăn côn trùng và các loài ký sinh, góp phần làm giảm khả năng sống sót của sâu.
+    }
+\end{block}
+\end{column}
+\end{columns}
+
+
+\begin{block}{Cầu nối sang mô hình}
+    \small Đợt bùng phát thực chất là kết quả của sự mất cân bằng giữa khả năng sinh sôi bùng nổ của sâu và giới hạn săn mồi bị bão hòa của thiên địch. Để nắm bắt hiện tượng này, cơ chế săn mồi cần được mô hình hóa dưới dạng phi tuyến phụ thuộc vào mật độ $B$. 
+\end{block}
+
+\vspace{-0.15 cm}
+{\tiny Cơ sở sinh thái: Natural Resources Canada; Ludwig, Jones \& Holling (1978).}
+
+\note{
+Để giải thích hiện tượng bùng phát của sâu róm vân sam, ta xem xét tương tác giữa ba thành phần: quần thể sâu, nguồn thức ăn của rừng và các loài thiên địch.
+
+Thứ nhất, cành và tán lá của cây chủ cung cấp thức ăn. Khi điều kiện thuận lợi, sâu tăng trưởng; khi mật độ sâu cao, hoạt động ăn lá gây tổn hại cây chủ. Trong mô hình, $S$ là tổng diện tích bề mặt cành, còn $K_B$ là sức chứa quần thể sâu và phụ thuộc vào $S$; mật độ sâu được ký hiệu là $B$.
+
+
+Đặc biệt, trong mô hình Ludwig et al., tác động săn mồi thấp ở mật độ $B$ nhỏ, tăng phi tuyến rồi tiến tới bão hòa. Đây là cầu nối trực tiếp sang hàm săn mồi trong mô hình toán học.
+}
+\end{frame}
+
+\begin{frame}[t]{Động lực nghiên cứu}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+    {\small\bfseries Hai cách tiếp cận}\par
+\end{column}
+\begin{column}{0.48\textwidth}
+    {\small\bfseries Lộ trình nghiên cứu lập mô hình }\par
+\end{column}
+\end{columns}
+\vspace{0.08cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.48\textwidth}
+    \begin{block}{ \small  \bfseries  Thực nghiệm}
+        {\footnotesize Dữ liệu dài hạn về hệ sâu--rừng để phản ánh nhiều chi tiết sinh thái ( Morris 1963).\\
+
+        {\footnotesize Ưu điểm: sát thực tế, phản ánh tính phức tạp của tự nhiên.} \\
+
+        {\footnotesize Nhược điểm: nhiều dữ liệu rời rạc, khó khái quát được quy luật.} \\
+
+        }
+    \end{block}
+    \vspace{0.08cm}
+    \begin{block}{\small   \bfseries  Lý thuyết}
+        {\footnotesize Mô hình toán hỗ trợ phân tích và khái quát quy luật.\\[-0.02cm]
+        {\footnotesize Ưu điểm: làm rõ cơ chế, xác định ngưỡng và điều kiện bùng phát.} \\
+
+        {\footnotesize Nhược điểm: các giả định có thể trừu tượng và mô hình khó áp dụng được vào thực tế.} \\
+        
+        }
+    \end{block}
+    \vspace{0.16cm}
+
+\end{column}
+\begin{column}{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[
+        stage/.style={circle,draw=blue!65!black,fill=blue!7,minimum size=0.58cm,inner sep=0pt,text=blue!65!black,font=\bfseries}
+    ]
+        \node[stage] (s1) at (0.30,4) {1};
+        \node[anchor=west,align=left,text width=5.15cm] at (0.75,4) {\textbf{Kế thừa thực nghiệm và mô phỏng}\\[-0.02cm]{\scriptsize Morris (1963) và mô hình của Jones}};
+        \node[stage] (s2) at (0.30,2.5) {2};
+        \node[anchor=west,align=left,text width=5.15cm] at (0.75,2.5) {\textbf{Mô hình vi phân tối giản}\\[-0.02cm]{\scriptsize Ba biến trạng thái $(B,S,E)$; cấu trúc nhanh--chậm}};
+        \node[stage] (s3) at (0.30,1) {3};
+        \node[anchor=west,align=left,text width=5.15cm] at (0.75,1) {\textbf{Phân tích định tính}\\[-0.02cm]{\scriptsize Cân bằng, ổn định và ngưỡng chuyển trạng thái}};
+        \draw[->,thick,blue!65!black] (s1.south) -- (s2.north);
+        \draw[->,thick,blue!65!black] (s2.south) -- (s3.north);
+    \end{tikzpicture}
+\end{column}
+\end{columns}
+
+
+
+\vspace{0.5cm}
+{\tiny Ludwig, Jones \& Holling (1978), tr. 315--316.}
+
+\note{
+Kính thưa thầy cô và các bạn, để hiểu động lực nghiên cứu của Ludwig và cộng sự (1978), trước hết ta cần nhìn vào một thách thức cơ bản: làm thế nào kết nối dữ liệu thực địa phong phú với mô hình toán có khả năng giải thích cơ chế?
+
+Một mặt, công trình thực nghiệm của Morris (1963) cung cấp những quan sát dài hạn về hệ sâu ăn lá và rừng. Dữ liệu này mô tả hệ sinh thái trong bối cảnh cụ thể, nhưng việc chuyển toàn bộ sự phức tạp đó thành một mô hình có thể phân tích và khái quát là một thách thức. Mặt khác, mô hình lý thuyết có ưu thế trong việc biểu diễn và phân tích quy luật; điều quan trọng là phải giữ được các cơ chế sinh thái có ý nghĩa thực tế.
+
+Trước đó, Jones đã phát triển một mô hình mô phỏng máy tính chi tiết cho hệ sâu--rừng, cung cấp nền tảng quan trọng để nghiên cứu diễn biến của hệ thống. Mô phỏng và phân tích định tính bổ sung cho nhau: mô phỏng giúp tái hiện diễn biến, còn phân tích định tính cho phép khảo sát cấu trúc cân bằng, tính ổn định và điều kiện chuyển trạng thái.
+
+Trong công trình này, chúng tôi xây dựng một mô hình vi phân tinh gọn với ba biến trạng thái $B$, $S$ và $E$, đồng thời khai thác cấu trúc thang thời gian nhanh--chậm của hệ. Từ đó, chúng tôi nghiên cứu các trạng thái cân bằng, sự thay đổi tính ổn định và những ngưỡng chuyển trạng thái. Mục tiêu không chỉ là mô tả hay tái hiện bùng phát, mà là làm rõ cấu trúc động lực học có thể dẫn đến hiện tượng ấy.
+}
+\end{frame}
+
+
+\begin{frame}[t]{Khung phương pháp: Phân tích và kiểm chứng}
+\small
+\vspace{-0.18cm}
+\vspace{-0.16cm}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.30\textwidth}
+    \begin{block}{ \small \bfseries I · Thông tin định tính}
+        {\small {{ Phân tích cơ chế}}\par
+        \vspace{0.07cm}
+        - Xác định các biến nhanh và chậm dựa trên thang thời gian sinh thái. \par\vspace{0.06cm}
+        - Xây dựng các quan hệ định tính giữa tăng trưởng của sâu, săn mồi và nguồn thức ăn. \par\vspace{0.06cm}
+        - Phân tích các trạng thái cân bằng và khả năng xuất hiện dao động. 
+        }
+    \end{block}
+\end{column}
+\hfill
+\begin{column}{0.30\textwidth}
+    \begin{block}{\small  \bfseries  II · Ước lượng định lượng}
+        {\small
+        {{Đánh giá tính khả thi}}\par
+        \vspace{0.07cm}
+        - Bổ sung các ước lượng tham số gần đúng dựa trên kiến thức của nhà sinh học có kinh nghiệm.
+\par\vspace{0.06cm}
+        - Xác định các khoảng tham số có ý nghĩa sinh thái.\par\vspace{0.06cm}
+        }
+    \end{block}
+\end{column}
+\hfill
+\begin{column}{0.30\textwidth}
+    \begin{block}{\small  \bfseries  III · Dữ liệu thực nghiệm}
+        {\small
+        {{ Đối chiếu mô hình}}\par
+        \vspace{0.07cm}
+        - Sử dụng dữ liệu định lượng chi tiết từ nghiên cứu sâu róm của  (Morris, 1963).\par\vspace{0.06cm}
+        - Xác định các tham số cụ thể hơn và thực hiện phân tích định lượng, mô phỏng để đối chiếu.
+
+        }
+    \end{block}
+\end{column}
+\end{columns}
+\vspace{2.0cm}
+{\tiny Ludwig, Jones \& Holling (1978), tr. 315--316.}
+\note{
+Sau khi xác định động lực nghiên cứu, Ludwig và cộng sự tiếp cận bài toán theo ba cấp độ thông tin, từ hiểu biết định tính đến dữ liệu thực nghiệm chi tiết.
+
+Ở cấp độ thứ nhất, các tác giả tập trung vào cấu trúc hệ thống và những cơ chế sinh thái cơ bản. Mục tiêu là xác định những kiểu hành vi mà mô hình có thể biểu hiện, chẳng hạn các trạng thái cân bằng khác nhau hoặc khả năng chuyển trạng thái. Ở đây, “định tính” không có nghĩa là chỉ mô tả bằng lời: ta vẫn dùng phương trình vi phân và phân tích toán học, nhưng chưa cần giá trị chính xác của mọi tham số.
+
+Ở cấp độ thứ hai, các ước lượng tham số gần đúng được đưa vào để đánh giá xem hành vi dự đoán ở cấp một có khả thi trong bối cảnh sinh thái hay không. Đây không chỉ là thay số vào phương trình; ta còn xem xét miền tham số và điều kiện cần cho các hành vi ấy.
+
+Ở cấp độ thứ ba, thông tin định lượng chi tiết từ nghiên cứu thực địa, trong đó có Morris (1963), được dùng để tinh chỉnh tham số và đối chiếu mô hình với hệ thực tế. Tuy nhiên, nhiều dữ liệu hơn không tự động bảo đảm mô hình đúng: kết luận vẫn phụ thuộc vào chất lượng dữ liệu, giả định và cấu trúc mô hình.
+
+Ba cấp độ này bổ sung cho nhau, không thay thế hoàn toàn cấp trước. Chúng giúp tách hai câu hỏi: về mặt cấu trúc, hệ có thể biểu hiện những hành vi nào; và với các điều kiện thực tế, hành vi nào khả thi, có được dữ liệu hỗ trợ?
+
+Nếu được hỏi vì sao không bắt đầu ngay bằng dữ liệu, có thể trả lời rằng phân tích định tính giúp nhận diện cấu trúc và cơ chế trước khi phụ thuộc vào giá trị tham số cụ thể. Cấp một vẫn cần hiểu biết sinh thái, chỉ không đòi hỏi mọi tham số đã được định lượng chính xác. Cấp hai dùng ước lượng gần đúng để đánh giá tính khả thi; cấp ba dùng dữ liệu thực nghiệm chi tiết hơn để phân tích định lượng và đối chiếu. Vì vậy, ba cấp độ là các lớp thông tin kế thừa, bổ sung cho nhau.
+}
+\end{frame}

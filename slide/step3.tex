@@ -1,0 +1,65 @@
+\section{Phân tích động lực}
+
+\begin{frame}{Phương trình mô tả sự thay đổi của rừng}
+\begin{block}{Câu hỏi:}
+
+ Khi mật độ sâu B được giữ cố định ở một giá trị, kích thước cây S và mức dự trữ năng lượng E thay đổi như thế nào?
+
+\end{block}
+
+
+\begin{block}{Các biến trong phương trình}
+S(t): kích thước trung bình của cây (tổng diện tích bề mặt cành trong rừng)
+
+E(t): mức dự trữ năng lượng 
+\end{block}
+\end{frame}
+
+\begin{frame}{Sự thay đổi kích thước của cây}
+
+\begin{equation*}
+    \frac{dS}{dt}
+    = r_S S\left(1-\frac{S}{K_S}\frac{K_E}{E}\right). \tag{10}
+\end{equation*}
+
+\begin{itemize}
+    \item $\frac{dS}{dt}$: tốc độ thay đổi của S theo thời gian
+
+    \item $r_S$: tốc độ tăng trưởng nội tại của kích thước cây
+
+    \item $ K_S$: giới hạn trên của kích thước cây trong điều kiện thuận lợi
+
+    \item $K_E$: mức năng lượng tối đa
+\end{itemize}
+
+Điều kiện cân bằng $\frac{dS}{dt} = 0$, với S > 0: \\
+\begin{equation}
+    1 - \frac{S}{K_S}.\frac{K_E}{E} = 0 \rightarrow \frac{S}{K_S}.\frac{K_E}{E} = 1  
+\end{equation}
+
+\begin{equation}
+    S = \frac{K_S}{K_E}.E 
+\end{equation}
+\end{frame}
+
+\begin{frame}{Sự thay đổi mức dự trữ năng lượng của rừng}
+
+\begin{equation*}
+    \frac{dE}{dt}
+    = r_E E\left(1-\frac{E}{K_E}\right)-P\frac{B}{S}. \tag{11}
+\end{equation*}
+
+\begin{itemize}
+    \item $r_E$: tốc độ phục hồi năng lượng 
+    \item $P$: mức độ tác động của sâu lên rừng
+    \item $S$: diện tích bề mặt cành
+    \item $B/S$ mật độ sâu trên mỗi đơn vị diện tích cành.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        % TODO: Thiếu file images/fig3_forest_few_budworm.png
+        % \includegraphics[width=0.7\textwidth,height=0.65\textheight,keepaspectratio]{images/fig3_forest_few_budworm.png}
+    \end{center}
+\end{frame}

@@ -1,0 +1,22 @@
+plot,year,n_samples,peak_day,peak_larvae_m2,top3_mean_m2,median_larvae_m2,peak_eggs_m2,unit,source_file
+Plot 1,1981,27,141,210.1,192.75,112.01,2638.98,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1982,37,158,329.38,317.0,239.18,5688.76,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1983,49,138,408.49,398.77,249.14,5646.74,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1984,51,137,451.59,413.58,284.98,5830.28,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1985,40,147,993.38,897.03,448.96,8523.83,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1986,42,147,378.93,370.19,173.52,1725.43,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1987,19,142,148.24,134.16,62.64,55.89,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1988,11,160,8.89,6.98,0.47,9.86,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 1,1989,8,143,2.96,1.54,0.3,24.32,larvae/m^2 branch,NumericalData_Fig2.xlsx
+Plot 2,1986,38,142,203.88,188.05,129.21,1198.22,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 2,1987,31,139,51.35,49.85,24.88,17.6,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 2,1988,17,167,2.05,1.67,0.24,3.23,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 2,1989,14,149,1.49,1.18,0.12,11.02,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 2,1990,11,157,1.56,1.32,0.45,2.2,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 2,1991,5,156,0.31,0.23,0.15,0.0,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1988,23,151,347.59,270.94,96.34,1449.7,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1989,20,163,227.89,221.68,88.45,1018.01,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1990,21,144,215.34,202.91,124.7,1002.47,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1991,20,147,298.7,275.4,94.25,1162.04,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1992,23,146,170.79,156.94,67.73,87.88,larvae/m^2 branch,NumericalData_Fig3.xlsx
+Plot 3,1993,11,137,4.19,2.93,1.02,0.0,larvae/m^2 branch,NumericalData_Fig3.xlsx

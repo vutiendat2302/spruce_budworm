@@ -1,0 +1,5 @@
+kich_ban,nam_ket_thuc,dinh_B_per_S,S_max,S_cuoi,E_cuoi,ket_luan
+"1. Không can thiệp (h = 0, u_S = 0)",27.49,406.86,18334.0,13430.0,0.01,Rừng sụp đổ
+2. Phun thuốc năm 24–44 (h = 1.1 /year),46.74,407.49,19697.0,13852.0,0.01,Rừng sụp đổ
+3. Tỉa thưa nhẹ (u_S = 0.030 < 0.047 /year),45.1,394.29,14926.0,11240.0,0.01,Rừng sụp đổ
+4. Tỉa thưa đủ ngưỡng (u_S = 0.050 > 0.047 /year),70.0,0.66,11346.0,11346.0,0.999,Ngăn dịch bền vững

@@ -1,0 +1,239 @@
+% ==============================================================================
+% CHƯƠNG 1: TỔNG QUAN VÀ CƠ SỞ MÔ HÌNH
+% Người phụ trách: Vũ Tiến Đạt
+% ==============================================================================
+
+\section{Tổng quan và cơ sở mô hình}
+
+\subsection{Bối cảnh và vấn đề nghiên cứu}
+
+Trong các hệ sinh thái rừng lá kim phương Bắc tại khu vực Đông Bắc Bắc Mỹ, hiện tượng bùng phát dịch của loài sâu róm ăn lá vân sam (\textit{Choristoneura fumiferana}) được ghi nhận là một trong những nhiễu loạn sinh thái tự nhiên có quy mô cảnh quan lớn nhất và tính chu kỳ đặc trưng nhất \cite{Ludwig1978,Morris1963}. 
+Mặc dù được gọi là sâu róm ăn lá vân sam, loài sâu này chủ yếu ăn lá và gây hại trên cây linh sam balsam (\textit{Abies balsamea}). Ngoài ra, chúng còn tấn công một số loài cây khác như bạch vân sam (\textit{Picea glauca}) và vân sam đỏ (\textit{Picea rubens}) \cite{NRCanBudworm}.
+
+
+Một đặc điểm đáng chú ý của sâu róm vân sam là số lượng sâu có thể thay đổi rất lớn theo thời gian, từ mức rất thấp trong nhiều năm đến bùng phát mạnh trong thời gian ngắn. Quá trình này được chia thành hai giai đoạn chính:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Giai đoạn tiềm ẩn:} Ở miền đông Canada, các đợt bùng phát thường cách nhau khoảng 25--40 năm \cite[tr.~44]{COSEWIC2016}. Giữa các đợt dịch, mật độ sâu duy trì ở mức thấp trong nhiều năm nên khó phát hiện khi quan sát rừng. Ở giai đoạn này, sâu gây ít thiệt hại và rừng linh sam tiếp tục sinh trưởng.
+
+    \item \textbf{Giai đoạn bùng phát dịch:} Khi điều kiện thuận lợi, mật độ sâu có thể tăng vài trăm lần trong vài năm \cite[tr.~316]{Ludwig1978}. Sâu ăn lá trên diện rộng, làm cây suy yếu và gây thiệt hại cho rừng. Năm 1975, khoảng 52 triệu hecta rừng tại Canada bị rụng lá do sâu róm vân sam \cite[tr.~44, Hình~17]{COSEWIC2016}.
+\end{itemize}
+
+
+
+Sâu ăn lá làm giảm diện tích quang hợp và khiến cây suy yếu. Nếu rụng lá nghiêm trọng kéo dài qua nhiều năm, cây chủ có thể chết và suy giảm \cite[tr.~321--324]{Ludwig1978}.
+
+Khi số lượng cây và lá giảm mạnh, nguồn thức ăn của sâu cũng trở nên khan hiếm. Cùng với các yếu tố sinh thái khác, điều này khiến quần thể sâu suy giảm nhanh chóng. Sau đó, rừng dần phục hồi và phát triển trở lại, tạo điều kiện cho một chu kỳ mới trong những thập kỷ tiếp theo.
+
+
+
+% --- HÌNH 1.1: BỐI CẢNH SINH THÁI VÀ TÁC NHÂN GÂY DỊCH ---
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{pictures/background/forest_impact.jpeg}\\[4pt]
+        {\footnotesize (a) Rừng lá kim bị sâu tấn công}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{pictures/background/forest_defoliation.jpeg}\\[4pt]
+        {\footnotesize (b) Tán rừng suy thoái diện rộng}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{pictures/background/spruce_budworm_larva.jpeg}\\[4pt]
+        {\footnotesize (c) Sâu róm \textit{C. fumiferana}}
+    \end{minipage}
+    \caption[Sâu róm vân sam và ảnh hưởng đến rừng linh sam]{Sâu róm vân sam và tình trạng tán lá rừng linh sam bị phá hoại trong đợt bùng phát dịch \cite{NRCanBudworm}.}
+    \label{fig:ecological_context}
+\end{figure}
+
+Những thiệt hại do sâu róm vân sam gây ra đối với rừng và ngành lâm nghiệp đã đặt ra một câu hỏi quan trọng: \textit{Tại sao số lượng sâu có thể duy trì ở mức rất thấp trong hàng chục năm nhưng sau đó lại bùng phát đột ngột? Đồng thời, vì sao các biện pháp kiểm soát như phun thuốc trừ sâu đôi khi không mang lại hiệu quả như mong đợi, thậm chí có thể khiến dịch kéo dài hơn?}
+
+
+
+Để tìm hiểu nguyên nhân khiến quần thể sâu róm vân sam bùng phát theo chu kỳ, có thể tiếp cận vấn đề theo hai hướng chính:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{Nghiên cứu dựa trên dữ liệu thực tế:} Thu thập và phân tích các thông tin về số lượng sâu, hoạt động của thiên địch, mức độ thiệt hại và sự phát triển của rừng qua nhiều năm. Cách tiếp cận này giúp hiểu rõ những thay đổi trong hệ sinh thái, nhưng việc xác định các quy luật chung và nguyên nhân gây bùng phát dịch từ một lượng lớn dữ liệu vẫn gặp nhiều khó khăn \cite{Morris1963}.
+
+    \item \textbf{Nghiên cứu bằng mô phỏng máy tính:} Xây dựng mô hình mô phỏng sự thay đổi của quần thể sâu và hệ sinh thái rừng theo thời gian. Các mô hình chi tiết có thể sử dụng hàng chục biến để mô tả nhiều yếu tố khác nhau, giúp tái hiện diễn biến thực tế. Tuy nhiên, khi số lượng biến và tham số quá lớn, việc phân tích và xác định những yếu tố chính gây ra dịch trở nên phức tạp \cite{Ludwig1978}.
+\end{enumerate}
+
+
+Từ những đặc điểm trên, nhóm lựa chọn sử dụng mô hình toán học dựa trên hệ phương trình vi phân phi tuyến, tập trung vào ba yếu tố chính: quần thể sâu, sự phát triển của rừng và hoạt động của thiên địch. Thay vì mô tả quá nhiều yếu tố phức tạp, mô hình chỉ tập trung vào những yếu tố có ảnh hưởng quan trọng đến sự bùng phát dịch. Cách tiếp cận này giúp đơn giản hóa bài toán, đồng thời cho phép phân tích các trạng thái cân bằng, xác định ngưỡng bùng phát và mô phỏng sự thay đổi của quần thể sâu theo thời gian.
+
+\subsection{Mục tiêu và phạm vi nghiên cứu}
+
+\subsubsection*{Mục tiêu nghiên cứu}
+
+Nghiên cứu tập trung xây dựng và phân tích mô hình toán học nhằm tìm hiểu sự thay đổi của quần thể sâu róm vân sam và ảnh hưởng của chúng đến sự phát triển của rừng. Trên cơ sở mô hình toán học đã được đề xuất trong các nghiên cứu trước đây \cite{Ludwig1978}, nhóm thực hiện bốn mục tiêu chính sau:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{Xây dựng mô hình toán học:} Thiết lập hệ phương trình vi phân mô tả mối quan hệ giữa mật độ sâu ($B$), quy mô bề mặt cành cây ($S$) và mức dự trữ năng lượng của rừng ($E$). Sau đó, tiến hành chuẩn hóa các biến và tham số để đơn giản hóa mô hình, tạo điều kiện thuận lợi cho việc phân tích.
+
+    \item \textbf{Phân tích nguyên nhân bùng phát dịch:} Xác định các trạng thái cân bằng và đánh giá tính ổn định của quần thể sâu. Từ đó, phân tích các hiện tượng rẽ nhánh, chuyển trạng thái đột ngột và hiện tượng trễ nhằm giải thích tại sao số lượng sâu có thể tăng mạnh khi điều kiện môi trường thay đổi đến một ngưỡng nhất định.
+
+    \item \textbf{Phân tích sự phát triển và phục hồi của rừng:} Nghiên cứu sự thay đổi của quy mô bề mặt cành cây và mức dự trữ năng lượng của rừng theo thời gian. Thông qua việc xác định các trạng thái cân bằng, sử dụng các đường có tốc độ biến đổi bằng không và ma trận Jacobi, nhóm đánh giá tính ổn định và khả năng phục hồi của rừng khi chịu tác động từ quần thể sâu.
+
+    \item \textbf{Mô phỏng và đánh giá các biện pháp kiểm soát dịch:} Sử dụng các công cụ tính toán để mô phỏng sự thay đổi của quần thể sâu và trạng thái rừng theo thời gian, từ đó khảo sát khả năng xuất hiện các chu kỳ bùng phát dịch. Đồng thời, so sánh các kịch bản không can thiệp, phun thuốc trừ sâu và tỉa thưa rừng nhằm đánh giá ảnh hưởng của từng biện pháp đến diễn biến dịch.
+\end{enumerate}
+
+
+\subsubsection*{Phạm vi nghiên cứu và phương pháp tiếp cận}
+
+Nghiên cứu tập trung phân tích sự thay đổi của quần thể sâu róm và trạng thái của rừng theo thời gian trong một khu vực rừng có điều kiện tương đối đồng nhất. Mô hình được xây dựng bằng hệ phương trình vi phân thường (ODE), chưa xét đến sự di chuyển và lan rộng của sâu giữa các khu vực rừng khác nhau.
+
+Để quá trình nghiên cứu được rõ ràng và có cơ sở khoa học, nhóm sử dụng cách tiếp cận theo ba cấp độ thông tin, từ phân tích lý thuyết đến sử dụng các số liệu thực tế. Cách phân chia này được tham khảo từ nghiên cứu trước đây \cite{Ludwig1978} và được trình bày trong Bảng~\ref{tab:three_levels}.
+
+% --- BẢNG 1.1: BA CẤP ĐỘ THÔNG TIN ---
+{\small
+\linespread{1.14}\selectfont
+\renewcommand{\arraystretch}{1.14}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{2pt}
+\begin{longtable*}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{5.7cm} >{\raggedright\arraybackslash}p{7.2cm} @{}}
+    \toprule
+    \textbf{Cấp độ} & \textbf{Loại thông tin} & \textbf{Nội dung nghiên cứu} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+
+    \textbf{Level I}\newline \textit{(Định tính)}
+    & Các kiến thức cơ bản về sự phát triển của sâu, rừng và hoạt động của thiên địch.
+    & Xây dựng phương trình, phân biệt biến nhanh và biến chậm, tìm các trạng thái cân bằng và phân tích tính ổn định. \\
+    \addlinespace[4pt]
+
+    \textbf{Level II}\newline \textit{(Ước lượng)}
+    & Các giá trị tham số được ước lượng từ quan sát và kinh nghiệm thực tế.
+    & Xác định khoảng giá trị phù hợp của các tham số $R$, $Q$, $M$ và kiểm tra điều kiện xuất hiện dịch. \\
+    \addlinespace[4pt]
+
+    \textbf{Level III}\newline \textit{(Dữ liệu thực tế)}
+    & Các số liệu chi tiết thu thập từ những nghiên cứu và khảo sát thực tế.
+    & Sử dụng dữ liệu để lựa chọn, kiểm tra các tham số và mô phỏng sự thay đổi của quần thể sâu và rừng theo thời gian. \\
+\end{longtable*}
+}
+\addtocounter{table}{-1}
+\nopagebreak\vspace{-2pt}
+\captionof{table}[Ba cấp độ thông tin trong nghiên cứu mô hình sâu róm và rừng]{Ba cấp độ thông tin được sử dụng trong nghiên cứu mô hình sâu róm và rừng.}
+\label{tab:three_levels}
+\vspace{8pt}
+
+Việc chia nghiên cứu thành ba cấp độ giúp nhóm tiếp cận bài toán một cách có hệ thống. Trước tiên, nhóm tìm hiểu các yếu tố ảnh hưởng đến sự phát triển của quần thể sâu và xây dựng mô hình toán học. Tiếp theo, các giá trị tham số được ước lượng để xác định những điều kiện có thể dẫn đến bùng phát dịch. Cuối cùng, nhóm sử dụng số liệu thực nghiệm để thực hiện mô phỏng và đánh giá kết quả.
+
+Cách tiếp cận này giúp kết hợp giữa phân tích toán học và dữ liệu thực tế, đồng thời làm rõ mối quan hệ giữa sự phát triển của rừng, biến động quần thể sâu và các biện pháp kiểm soát dịch.
+
+
+\subsection{Mô hình tương tác giữa quần thể sâu, rừng và thiên địch}
+
+\subsubsection*{Mối quan hệ giữa quần thể sâu, rừng và thiên địch}
+
+Để tìm hiểu nguyên nhân bùng phát dịch sâu róm vân sam, nhóm sử dụng mô hình toán học mô tả mối quan hệ giữa quần thể sâu, sự phát triển của rừng và hoạt động của thiên địch. Mô hình được xây dựng dựa trên cơ sở nghiên cứu của Ludwig, Jones và Holling (1978) \cite{Ludwig1978}, tập trung vào ba thành phần chính:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{Rừng linh sam (Nguồn thức ăn):} Sự phát triển của rừng được biểu diễn thông qua hai biến $S$ và $E$. Khi rừng phát triển, diện tích bề mặt cành và lượng lá tăng lên, cung cấp nhiều thức ăn và môi trường sống hơn cho sâu. Vì vậy, sự thay đổi của rừng có ảnh hưởng trực tiếp đến sức chứa môi trường $K_B$ và khả năng phát triển của quần thể sâu.
+
+    \item \textbf{Quần thể sâu róm vân sam:} Mật độ sâu $B$ thay đổi theo khả năng sinh sản, nguồn thức ăn và tác động của thiên địch. Khi điều kiện thuận lợi, số lượng sâu có thể tăng nhanh. Tuy nhiên, nếu mật độ sâu quá cao, hoạt động ăn lá sẽ làm suy giảm năng lượng dự trữ $E$, khiến cây sinh trưởng chậm, suy yếu và có thể chết nếu tình trạng kéo dài.
+
+    \item \textbf{Thiên địch tự nhiên:} Các loài chim ăn sâu đóng vai trò quan trọng trong việc kiểm soát số lượng sâu. Khi mật độ sâu tăng, chim có thể tiêu thụ nhiều sâu hơn, nhưng khả năng săn mồi vẫn có giới hạn. Nếu số lượng sâu tăng quá nhanh và vượt quá khả năng kiểm soát của chim, quần thể sâu có thể tiếp tục phát triển mạnh và dẫn đến bùng phát dịch.
+\end{enumerate}
+
+Ba thành phần trên có mối quan hệ tác động qua lại. Rừng cung cấp thức ăn cho sâu, sâu ăn lá làm ảnh hưởng đến sự phát triển của rừng, còn thiên địch góp phần kiểm soát số lượng sâu. Sự thay đổi của một thành phần có thể ảnh hưởng đến các thành phần còn lại, từ đó tạo ra những biến động trong quần thể sâu và trạng thái của rừng theo thời gian.
+
+Mối quan hệ giữa các thành phần được minh họa trong Hình~\ref{fig:ecological_mechanism}.
+
+% --- HÌNH 1.2: SƠ ĐỒ TƯƠNG TÁC SINH THÁI ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{pictures/background/Sơ đồ tương tác rừng linh sam.png}
+    \caption[Sơ đồ tương tác giữa rừng, sâu róm và thiên địch]{Mối quan hệ giữa sự phát triển của rừng, quần thể sâu róm và hoạt động của thiên địch.}
+    \label{fig:ecological_mechanism}
+\end{figure}
+
+
+
+\subsubsection*{Các giả thiết cơ bản của mô hình}
+
+Để mô tả mối quan hệ giữa quần thể sâu róm, rừng và thiên địch bằng các phương trình toán học, nhóm sử dụng năm giả thiết chính dựa trên mô hình nghiên cứu đã được công bố \cite{Ludwig1978}:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{Sự phát triển của quần thể sâu:} Khi không có thiên địch, số lượng sâu tăng trưởng theo mô hình logistic. Ban đầu, quần thể có thể phát triển nhanh khi nguồn thức ăn dồi dào. Tuy nhiên, khi mật độ sâu tăng cao, sự cạnh tranh thức ăn sẽ làm tốc độ tăng trưởng giảm dần. Khả năng duy trì số lượng sâu của rừng được biểu diễn qua $K_B$, phụ thuộc vào trạng thái của rừng thông qua $S$ và $E$.
+
+    \item \textbf{Hoạt động săn mồi của thiên địch:} Khả năng kiểm soát sâu của chim được mô tả bằng hàm săn mồi Holling loại III như trong mô hình của Ludwig và cộng sự \cite[tr.~317]{Ludwig1978}. Khi số lượng sâu ít, chim săn bắt sâu với mức độ thấp. Khi sâu xuất hiện nhiều hơn, hoạt động săn mồi tăng mạnh. Tuy nhiên, chim chỉ có thể tiêu thụ một lượng sâu nhất định, nên khi mật độ sâu quá cao, khả năng kiểm soát của thiên địch không thể tiếp tục tăng tương ứng.
+
+    \item \textbf{Sự phát triển của rừng:} Quy mô bề mặt cành cây $S$ tăng dần khi rừng phát triển nhưng không thể tăng mãi vì bị giới hạn bởi điều kiện sinh trưởng. Sự phát triển này còn phụ thuộc vào năng lượng dự trữ $E$. Khi cây có đủ năng lượng, rừng có điều kiện tiếp tục phát triển. Ngược lại, khi năng lượng suy giảm nghiêm trọng, cây có thể mất cành, suy yếu hoặc chết.
+
+    \item \textbf{Năng lượng dự trữ của cây:} Khi không bị sâu phá hoại, cây có khả năng phục hồi năng lượng dự trữ $E$ theo thời gian, nhưng không vượt quá mức tối đa $K_E$. Khi sâu ăn lá, khả năng tạo và tích lũy năng lượng của cây bị ảnh hưởng. Mức độ suy giảm phụ thuộc vào mật độ sâu so với quy mô bề mặt cành và trạng thái của cây.
+
+    \item \textbf{Sự khác biệt về tốc độ thay đổi:} Quần thể sâu có thể tăng hoặc giảm nhanh trong thời gian ngắn, trong khi quá trình phát triển và phục hồi của rừng diễn ra chậm hơn nhiều. Vì vậy, khi phân tích sự thay đổi của mật độ sâu $B$ trong khoảng thời gian ngắn, nhóm có thể tạm coi các biến $S$ và $E$ không thay đổi đáng kể.
+\end{enumerate}
+
+Từ năm giả thiết trên, nhóm tiến hành thiết lập hệ phương trình vi phân mô tả sự thay đổi của quần thể sâu và trạng thái rừng theo thời gian. Đây là cơ sở để phân tích các trạng thái cân bằng, tính ổn định và cơ chế bùng phát dịch trong Chương 2.
+
+
+\subsubsection*{Sự khác biệt về tốc độ thay đổi giữa quần thể sâu và rừng}
+
+Trong mô hình, quần thể sâu và rừng có tốc độ thay đổi khác nhau. Mật độ sâu $B$ có thể tăng hoặc giảm nhanh trong thời gian ngắn, trong khi tình trạng tán lá $E$ và quy mô bề mặt cành $S$ thường thay đổi chậm hơn. Dựa trên đặc điểm này, nhóm phân chia các biến thành hai nhóm: biến nhanh $B$ và các biến chậm $S$, $E$.
+
+Đặc điểm của từng biến được trình bày trong Bảng~\ref{tab:timescale_variables}.
+
+% --- BẢNG 1.2: PHÂN LOẠI BIẾN NHANH VÀ BIẾN CHẬM ---
+
+{\small
+\linespread{1.18}\selectfont
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable*}{@{}
+    c
+    >{\raggedright\arraybackslash}p{3.6cm}
+    >{\raggedright\arraybackslash}p{2.4cm}
+    >{\raggedright\arraybackslash}p{3.2cm}
+    >{\raggedright\arraybackslash}p{4.0cm}
+    @{}}
+
+\toprule
+\textbf{Biến}
+& \textbf{Ý nghĩa}
+& \textbf{Đơn vị}
+& \textbf{Đặc điểm thời gian}
+& \textbf{Vai trò trong mô hình} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+$B(t)$
+& Mật độ quần thể sâu.
+& larvae/acre
+& Có thể thay đổi đáng kể trong vài tháng đến một năm.
+& \textbf{Biến nhanh:} Được phân tích để xác định các trạng thái cân bằng và ngưỡng bùng phát dịch. \\
+\addlinespace[6pt]
+
+$E(t)$
+& Chỉ số tình trạng tán lá và sức khỏe cây.
+& dimensionless
+& Có thể suy giảm nhanh khi sâu ăn lá, nhưng quá trình phục hồi thường kéo dài nhiều năm.
+& \textbf{Biến chậm:} Thể hiện mức độ suy yếu và khả năng phục hồi của cây. \\
+\addlinespace[6pt]
+
+$S(t)$
+& Quy mô bề mặt cành cây trong rừng.
+& branches/acre
+& Thay đổi qua nhiều năm hoặc nhiều thập kỷ.
+& \textbf{Biến chậm:} Ảnh hưởng đến nguồn thức ăn và khả năng duy trì quần thể sâu. \\
+
+\end{longtable*}
+}
+\addtocounter{table}{-1}
+\nopagebreak\vspace{-10pt}
+\captionof{table}[Phân loại các biến theo tốc độ thay đổi]{Phân loại các biến theo tốc độ thay đổi trong mô hình sâu róm và rừng.}
+\label{tab:timescale_variables}
+\vspace{8pt}
+
+Việc phân chia này giúp đơn giản hóa quá trình phân tích mô hình. Trong khoảng thời gian ngắn, nhóm tạm coi $S$ và $E$ là các giá trị cố định để tập trung nghiên cứu sự thay đổi của $B$. Trong khoảng thời gian dài, sự phát triển và suy giảm của rừng làm thay đổi điều kiện sống của sâu, từ đó có thể dẫn đến sự chuyển đổi giữa trạng thái mật độ thấp và trạng thái bùng phát.
+
+Đây là cơ sở để nhóm phân tích các trạng thái cân bằng, tính ổn định và cơ chế bùng phát dịch trong Chương 2.

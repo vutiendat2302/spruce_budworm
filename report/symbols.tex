@@ -1,0 +1,103 @@
+% ==============================================================================
+% DANH MỤC KÝ HIỆU, CHỮ VIẾT TẮT VÀ THUẬT NGỮ
+% ==============================================================================
+
+\phantomsection
+\section*{Danh mục ký hiệu, chữ viết tắt và thuật ngữ}
+\addcontentsline{toc}{section}{Danh mục ký hiệu, chữ viết tắt và thuật ngữ}
+
+\subsection*{1. Danh mục ký hiệu toán học}
+
+{\small
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} >{\centering\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{9.2cm} >{\raggedright\arraybackslash}p{3.4cm} @{}}
+    \toprule
+    \textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Đơn vị} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Đơn vị} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+
+    \multicolumn{3}{@{}l}{\textit{\textbf{Biến trạng thái và biến chuẩn hóa}}} \\*[2pt]
+    $t$ & Biến thời gian thực & year \\
+    $\tau$ & Biến thời gian chuẩn hóa ($\tau = \frac{\beta}{\alpha}t$) & dimensionless \\
+    $B(t)$ & Mật độ quần thể sâu róm ăn lá vân sam (biến nhanh) & larvae/acre \\
+    $S(t)$ & Tổng diện tích bề mặt cành cây trong rừng (biến chậm) & branches/acre \\
+    $E(t)$ & Mức dự trữ năng lượng / sức khỏe tán cây ($E \in [0, 1]$, biến chậm) & dimensionless \\
+    $\mu$ & Mật độ quần thể sâu chuẩn hóa ($\mu = B/\alpha$) & dimensionless \\[4pt]
+    \hline\noalign{\vskip 4pt}
+
+    \multicolumn{3}{@{}l}{\textit{\textbf{Tham số động lực quần thể sâu và thiên địch}}} \\*[2pt]
+    $r_B$ & Tốc độ tăng trưởng nội tại của quần thể sâu & $\text{year}^{-1}$ \\
+    $K_B$ & Sức chứa môi trường của tán rừng đối với quần thể sâu & larvae/acre \\
+    $K'$ & Mật độ sâu tối đa trên một đơn vị diện tích cành & larvae/branch \\
+    $\beta$ & Tốc độ săn mồi cực đại của quần thể thiên địch & larvae/acre/year \\
+    $\alpha$ & Mật độ sâu nửa bão hòa của hàm săn mồi & larvae/acre \\
+    $\alpha'$ & Mật độ sâu nửa bão hòa trên một đơn vị diện tích cành & larvae/branch \\
+    $g(B)$ & Hàm đáp ứng chức năng săn mồi Holling type III & larvae/acre/year \\[4pt]
+    \hline\noalign{\vskip 4pt}
+
+    \multicolumn{3}{@{}l}{\textit{\textbf{Tham số chuẩn hóa, điểm cân bằng và điểm tới hạn}}} \\*[2pt]
+    $R$ & Tỷ lệ sinh trưởng sâu so với săn mồi ($R = \frac{\alpha r_B}{\beta}$) & dimensionless \\
+    $Q$ & Tỷ lệ sức chứa so với ngưỡng nửa bão hòa ($Q = \frac{K_B}{\alpha} = \frac{K'}{\alpha'}$) & dimensionless \\
+    $M$ & Tham số phân vùng kịch bản sinh thái ($M = \frac{P K'}{r_E K_E}$) & dimensionless \\
+    $\mu_0, \mu_-, \mu_c, \mu_+$ & Các điểm cân bằng chuẩn hóa (tuyệt chủng $\mu_0 = 0$, tiềm ẩn, ngưỡng thoát dịch, bùng phát) & dimensionless \\
+    $B_0, B_-, B_c, B_+$ & Các điểm cân bằng mật độ thực tương ứng ($B_i = \alpha \mu_i$) & larvae/acre \\
+    $(Q_{\text{cusp}}, R_{\text{cusp}})$ & Tọa độ cusp point trên mặt phẳng tham số $(Q, R)$ & dimensionless \\
+    $R_{\text{up}}, R_{\text{down}}$ & Nhánh rẽ nhánh trên (ngưỡng bùng phát) và nhánh dưới (ngưỡng sụp đổ) & dimensionless \\
+    \pagebreak
+
+    \multicolumn{3}{@{}l}{\textit{\textbf{Tham số động lực hệ sinh thái rừng}}} \\*[2pt]
+    $r_S$ & Tốc độ tăng trưởng nội tại của diện tích bề mặt cành & $\text{year}^{-1}$ \\
+    $K_S$ & Mật độ diện tích bề mặt cành tối đa của rừng trưởng thành & branches/acre \\
+    $r_E$ & Tốc độ phục hồi nội tại của dự trữ năng lượng tán cây & $\text{year}^{-1}$ \\
+    $K_E$ & Mức dự trữ năng lượng tối đa của tán cây ($K_E = 1$) & dimensionless \\
+    $T_E$ & Ngưỡng suy giảm năng lượng trong hàm phụ thuộc của $K_B, \alpha$ & dimensionless \\
+    $P, P'$ & Hệ số tiêu hao năng lượng dự trữ của cây do sâu ăn lá & $\text{larva}^{-1}$ \\
+    $S^*$ & Diện tích bề mặt cành tại trạng thái cân bằng của hệ rừng & branches/acre \\
+    $E^*$ & Mức dự trữ năng lượng tại trạng thái cân bằng của hệ rừng & dimensionless \\
+\end{longtable}
+\addtocounter{table}{-1}
+}
+
+\subsection*{2. Danh mục chữ viết tắt và thuật ngữ tiếng Anh}
+
+{\small
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{11.2cm} @{}}
+    \toprule
+    \textbf{Viết tắt / Thuật ngữ} & \textbf{Ý nghĩa và giải thích} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Viết tắt / Thuật ngữ} & \textbf{Ý nghĩa và giải thích} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+
+    \multicolumn{2}{@{}l}{\textit{\textbf{Chữ viết tắt}}} \\*[2pt]
+    ODE & \textit{Ordinary Differential Equation} --- Hệ phương trình vi phân thường. \\
+    PDE & \textit{Partial Differential Equation} --- Hệ phương trình đạo hàm riêng. \\
+    QSSA & \textit{Quasi-Steady-State Approximation} --- Tạm coi các biến thay đổi chậm ($S, E$) là cố định trong khoảng thời gian ngắn để tập trung phân tích sự biến động của quần thể sâu ($B$). \\
+    Level I, II, III & Ba cấp độ thông tin (định tính, ước lượng sơ bộ, thực nghiệm chi tiết) trong khung phân tích của Ludwig--Jones--Holling (1978). \\[4pt]
+    \hline\noalign{\vskip 4pt}
+
+    \multicolumn{2}{@{}l}{\textit{\textbf{Thuật ngữ chuyên ngành tiếng Anh}}} \\*[2pt]
+    Holling type III & Hàm đáp ứng chức năng săn mồi dạng chữ S, phản ánh áp lực săn mồi yếu ở mật độ mồi thấp và bão hòa ở mật độ mồi cao. \\
+    Search image & Cơ chế nhận diện mục tiêu săn mồi của chim rừng khi mật độ sâu róm vượt qua một ngưỡng nhất định. \\
+    Prey switching & Hành vi thiên địch chuyển hướng sang tập trung săn loài mồi đang trở nên dồi dào. \\
+    Saddle-node bifurcation & Khi điều kiện môi trường thay đổi đến một ngưỡng nhất định, hai trạng thái cân bằng (một ổn định và một không ổn định) gặp nhau rồi biến mất, khiến quần thể sâu có thể chuyển đột ngột sang trạng thái khác. \\
+    Cusp point & Điểm tới hạn trên mặt phẳng tham số $(Q, R)$ nơi hai nhánh rẽ nhánh gặp nhau và ba nghiệm cân bằng trùng nhau. \\
+    Cusp catastrophe & Khi điều kiện môi trường thay đổi đến một ngưỡng nhất định, mật độ sâu có thể tăng hoặc giảm mạnh thay vì thay đổi từ từ. \\
+    Hysteresis & Trạng thái của quần thể sâu phụ thuộc vào quá trình biến đổi trước đó. Vì vậy, ngưỡng khiến dịch bùng phát ($R_{\text{up}}$) có thể khác với ngưỡng khiến dịch suy giảm ($R_{\text{down}}$). \\
+    Nullcline & Tập hợp các trạng thái mà tại đó một biến, chẳng hạn mật độ sâu, tạm thời không tăng hoặc giảm. \\
+\end{longtable}
+\addtocounter{table}{-1}
+}

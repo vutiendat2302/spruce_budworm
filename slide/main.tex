@@ -1,0 +1,111 @@
+% !TEX program = pdflatex
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+% \usetheme{metropolis}
+\usecolortheme{seahorse}
+
+\setbeamertemplate{navigation symbols}{}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning}
+\definecolor{accA}{HTML}{2A9D8F}
+\definecolor{accB}{HTML}{E76F51}
+\definecolor{accC}{HTML}{1F6F9F}
+\newcommand{\hl}[1]{\textcolor{accB}{\textbf{#1}}}
+\newcommand{\src}[1]{{\scriptsize\textcolor{gray}{#1}}}
+\usepackage{pifont}
+\newcommand{\cmark}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red}{\ding{55}}}
+\newcommand{\tmark}{\textcolor{orange!90!black}{\ensuremath{\triangle}}}
+\date{\textit{\mdseries T10 - 2026}}
+
+\begin{document}
+\AtBeginSection[]
+{
+  \begin{frame}{Nội dung}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+\begin{frame}[plain]
+\centering
+
+% Logo
+\vspace{-0.25cm}
+\includegraphics[height=2.5cm]{images/logo.png}
+
+\vspace{0.08cm}
+
+{\footnotesize
+\large
+\textbf{Trường Đại học Khoa học Tự nhiên}\\
+Khoa Toán - Cơ - Tin học
+}
+
+\vspace{0.45cm}
+
+% Tiêu đề
+\begin{minipage}{0.86\textwidth}
+\centering
+{\large \textbf{
+    Phân tích định tính hệ thống bùng phát dịch côn trùng, sử dụng hệ thống sâu róm ăn lá vân sam và rừng linh sam balsam
+}}\\[0.18cm]
+\end{minipage}
+\vspace{0.42cm}
+
+
+\begin{tabular}{ll}
+Vũ Tiến Đạt - 23000111 \\ 
+Lê Thành Công - 23000100\\ 
+Phạm Thu Huyền - 23000126 \\
+\end{tabular}
+
+\vspace{0.75cm}
+
+% Ngày
+{\small\textbf{\mdseries 19/11/2026}}
+
+\end{frame}
+
+\input{introduction.tex}
+
+\input{step1.tex}
+
+\input{step2.tex}
+
+\input{step3.tex}
+
+\input{step4.tex}
+
+\input{step5.tex}
+% Slide nguồn tài liệu tham khảo
+%=============
+\input{reference.tex}
+
+% % THANK YOU SLIDE
+% % ==========================================
+\begin{frame}
+\centering
+
+\vspace{1.5cm}
+
+{\Huge THANK YOU!}
+
+\vspace{1cm}
+
+\end{frame}
+
+% ==========================================
+
+\end{document}

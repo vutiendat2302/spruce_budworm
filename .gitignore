@@ -1,0 +1,127 @@
+# ==============================================================================
+# 1. Python, Virtual Environment & Jupyter Notebook
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+.Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==============================================================================
+# 2. LaTeX (Báo cáo & Slide — chặn thư mục build và file tạm)
+# ==============================================================================
+report/build/
+slide/build/
+report/main.pdf
+slide/main.pdf
+
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lol
+*.lot
+*.nav
+*.out
+*.ps
+*.run.xml
+*.snm
+*.synctex(busy)
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.nlo
+*.nls
+*.thm
+_minted*/
+*.pyg
+
+# ==============================================================================
+# 3. Office / Excel tạm & dữ liệu rác
+# ==============================================================================
+~$*.xlsx
+~$*.xls
+~$*.docx
+~$*.pptx
+*.tmp
+*.temp
+*.bak
+*.cache
+*.pid
+
+# ==============================================================================
+# 4. Biến môi trường & Khóa bảo mật
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================================================================
+# 5. IDE / Trình soạn thảo
+# ==============================================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# 6. Hệ điều hành (Linux / macOS / Windows)
+# ==============================================================================
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/

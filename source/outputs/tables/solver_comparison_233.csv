@@ -1,0 +1,4 @@
+phuong_phap,so_lan_goi_ham_nfev,thoi_gian_ms,max_lech_B_per_S,max_lech_E
+"RK45 (tường minh, chuẩn)",1820,59.5,0.000153,5e-07
+"Radau (ẩn bậc 5, chuẩn)",5155,419.1,1e-06,0.0
+"Radau (ẩn bậc 5, chặt)",15464,1106.9,0.0,0.0

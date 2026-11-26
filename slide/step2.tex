@@ -1,0 +1,204 @@
+\begin{frame}{Bước 2: Phân tích biến nhanh khi giữ cố định các biến chậm}
+
+\begin{block}{Phương trình cân bằng tổng quát}
+    \setlength{\abovedisplayskip}{2pt}
+    \setlength{\belowdisplayskip}{2pt}
+    \begin{equation}
+    r_B B\left(1-\frac{B}{K_B}\right) - \beta\frac{B^2}{\alpha^2+B^2} = 0 \tag{4}
+    \end{equation}
+\end{block}
+
+\begin{columns}[T,onlytextwidth]
+    % --- CỘT TRÁI: BIẾN ĐỔI ĐẠI SỐ ---
+    \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=2.2cm, align=left, inner sep=6pt] {
+        {\footnotesize\bfseries 1. Phân tích nhân tử phương trình (4)}\\[0.08cm]
+        {\footnotesize
+        $$B\left[r_B\left(1-\frac{B}{K_B}\right) - \beta\frac{B}{\alpha^2+B^2}\right] = 0$$
+        $\implies B = 0$ hoặc biểu thức trong ngoặc bằng $0$.}
+    };
+    \end{tikzpicture}
+    \end{column}
+
+    % --- CỘT PHẢI: XÉT NGHIỆM B = 0 ---
+    \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=2.2cm, align=left, inner sep=6pt] {
+        {\footnotesize\bfseries 2. Tính chất nghiệm $B = 0$}\\[0.08cm]
+        {\footnotesize
+        Khi $B > 0$ rất nhỏ ($B \to 0^+$), số hạng sinh trưởng bậc nhất trội hơn số hạng săn mồi bậc hai:\\[0.04cm]
+        $$\frac{dB}{dt} \approx r_B B > 0$$
+        $\implies B = 0$ là \textbf{cân bằng không ổn định}.}
+    };
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+
+
+    \begin{block}{Phương trình xác định các nghiệm dương ($B > 0$)}
+    \setlength{\abovedisplayskip}{2pt}
+    \setlength{\belowdisplayskip}{2pt}
+    \begin{equation}
+    r_B\left(1-\frac{B}{K_B}\right) - \beta\frac{B}{\alpha^2+B^2} = 0 \tag{5}
+    \end{equation}
+\end{block}
+\end{frame}
+
+
+
+
+%--------------------------------------------
+\begin{frame}{Phương pháp chuẩn hóa phương trình }
+\vspace{-0.1cm}
+{\footnotesize Từ phương trình (5), số nghiệm phụ thuộc vào 4 tham số $(r_B, K_B, \beta, \alpha)$. Thực hiện chuẩn hóa (\textit{scaling}):}
+
+\vspace{0.08cm}
+\begin{columns}[T,onlytextwidth]
+    % --- CỘT TRÁI: BIẾN ĐỔI (6) VÀ (7) ---
+    \begin{column}{0.52\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=2.55cm, align=left, inner sep=6pt] {
+        {\footnotesize\bfseries 1. Đổi biến mật độ chuẩn hóa $\mu = B/\alpha$}\\[0.04cm]
+        {\scriptsize
+        Thay $B = \alpha\mu$ vào (5):
+        \begin{equation}
+        r_B\left(1-\frac{\alpha\mu}{K_B}\right) - \frac{\alpha\beta\mu}{\alpha^2(1+\mu^2)} = 0 \tag{6}
+        \end{equation}
+        Nhân cả hai vế của (6) với $\alpha/\beta$:
+        \begin{equation}
+        \frac{\alpha r_B}{\beta}\left(1-\frac{\alpha\mu}{K_B}\right) - \frac{\mu}{1+\mu^2} = 0 \tag{7}
+        \end{equation}}
+    };
+    \end{tikzpicture}
+    \end{column}
+
+    % --- CỘT PHẢI: ĐẶT THAM SỐ (8) & Ý NGHĨA ---
+    \begin{column}{0.45\textwidth}
+    \begin{tikzpicture}
+    \node[draw=black!70, fill=black!3, rounded corners=3pt, line width=0.5pt,
+          text width=0.90\linewidth, minimum height=2.55cm, align=left, inner sep=6pt] {
+        {\footnotesize\bfseries 2. Gom nhóm tham số độc lập}\\[0.06cm]
+        {\footnotesize
+        Phương trình (7) chỉ còn chứa 2 tổ hợp tham số. Đặt:
+        \begin{equation}
+        R = \frac{\alpha r_B}{\beta}, \qquad Q = \frac{K_B}{\alpha} \tag{8}
+        \end{equation}
+        \vspace{0.02cm}
+        Giảm từ \textbf{4 tham số} ban đầu xuống còn \textbf{2 tham số} không thứ nguyên $(R, Q)$.}
+    };
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\begin{block}{Phương trình cân bằng chuẩn hóa (theo thời gian chuẩn hóa $t' = \frac{\beta}{\alpha}t$)}
+    \setlength{\abovedisplayskip}{2pt}
+    \setlength{\belowdisplayskip}{2pt}
+    \begin{equation}
+    \underbrace{R\left(1-\frac{\mu}{Q}\right)}_{\text{\scriptsize tăng trưởng/cá thể (đường thẳng)}}
+    =
+    \underbrace{\frac{\mu}{1+\mu^2}}_{\text{\scriptsize tử vong do săn mồi/cá thể (đường cong)}}
+    \tag{9}
+    \end{equation}
+\end{block}
+\end{frame}
+
+
+
+
+
+% ----------------------------------------------------------------------
+\begin{frame}{Sự chuyển đổi giữa các trạng thái cân bằng}
+\vspace{-0.05cm}
+\vspace{-0.05cm}
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+    \begin{tikzpicture}
+    \node[
+          text width=0.90\linewidth,
+          align=center,
+          inner sep=6pt
+    ] {
+        % Thay đường dẫn ảnh Hình 1 của bạn vào đây:
+        \includegraphics[width=0.95\linewidth]{images/step2/fig1_a.png}\\[0.15cm]
+        {\scriptsize \textbf{Hình 1:} Giao điểm giữa đường thẳng tăng trưởng $\left[R(1-\mu/Q)\right]$ và đường cong săn mồi $\left[\mu/(1+\mu^2)\right]$.}
+    };
+    \end{tikzpicture}
+    \end{column}
+
+    % --- CỘT PHẢI: CÁC NHẬN XÉT CHÍNH TỪ BÀI BÁO ---
+    \begin{column}{0.40\textwidth}
+    \begin{tikzpicture}
+    \node[
+          text width=0.92\linewidth,
+          align=left,
+          inner sep=7pt
+    ] {
+        {\footnotesize
+        $\bullet$ \textbf{Số lượng nghiệm:} Phương trình (9) có tối thiểu $1$ và tối đa $3$ trạng thái cân bằng: $\mu_-, \mu_c, \mu_+$ (tương ứng là $B_-, B_c, B_+$ do lệch hệ số $1/\alpha$).\\[0.14cm]
+        $\bullet$ \textbf{Tính ổn định \& Hội tụ nhanh:}
+        \begin{itemize}
+            \item $B_-$ (thấp) và $B_+$ (cao): Các trạng thái cân bằng ổn định.
+            \item $B_c$ (trung gian): Trạng thái cân bằng không ổn định.
+        \end{itemize}
+        
+        $\bullet$ \textbf{Cơ chế chuyển đổi trạng thái (giữ $Q$ cố định, thay đổi $R$):}
+        \begin{itemize}
+            \item Khi $R$ tăng dần, cân bằng thấp biến mất, mật độ sâu nhảy vọt lên $B_+$.
+            \item Khi giảm dần $R$ thì cân bằng trên mất đi và quần thể sụp đổ về $B_-$.
+        \end{itemize}}
+    };
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+\end{frame}
+
+
+
+% ----------------------------------------------------------------------
+% SLIDE 2.5: MẶT PHẲNG THAM SỐ (Q, R) (HÌNH 2) & THẢM HỌA CHÓP
+% ----------------------------------------------------------------------
+\begin{frame}{Miền tới hạn trên mặt phẳng $(Q, R)$ và thảm họa chóp}
+\vspace{-0.05cm}
+\begin{columns}[T,onlytextwidth]
+    % --- CỘT TRÁI: KHUNG CHÈN ẢNH HÌNH 2 ---
+    \begin{column}{0.60\textwidth}
+    \begin{tikzpicture}
+    \node[
+          text width=0.90\linewidth,
+          align=center,
+          inner sep=6pt
+    ] {
+        % Thay đường dẫn ảnh Hình 2 của bạn vào đây:
+        \includegraphics[width=\linewidth]{images/step2/fig2_a.jpeg}\\[0.12cm]
+        {\scriptsize \textbf{Hình 2:} Miền tới hạn xác định các điều kiện bùng phát của quần thể sâu.}
+    };
+    \end{tikzpicture}
+    \end{column}
+
+    % --- CỘT PHẢI: CÁC NHẬN XÉT CHÍNH TỪ BÀI BÁO ---
+    \begin{column}{0.40\textwidth}
+    \begin{tikzpicture}
+    \node[
+          text width=0.90\linewidth,
+          align=left,
+          inner sep=7pt
+    ] {
+        {\footnotesize
+        $\bullet$ \textbf{Hai đường cong tới hạn:} Nơi hai nghiệm của phương trình (9) chập lại và biến mất.
+        \begin{itemize}\setlength\itemsep{0.1em}
+            \item \textit{Nhánh trên ($B_c = B_-$):} Mất cân bằng thấp $\implies$ bùng phát (\textit{B jumps up}).
+            \item \textit{Nhánh dưới ($B_c = B_+$):} Mất cân bằng cao $\implies$ sụp đổ (\textit{B jumps down}).
+        \end{itemize}
+        $\bullet$ \textbf{Điểm chóp (Cusp point):} Giao điểm duy nhất nơi ba nghiệm trùng nhau ($B_- = B_c = B_+$).\\[0.06cm]
+        $\bullet$ \textbf{Miền tới hạn (3 Roots):} Vùng kẹp giữa chứa 2 trạng thái ổn định và 1 trạng thái không ổn định.}
+    };
+    \end{tikzpicture}
+    \end{column}
+\end{columns}
+
+\end{frame}
